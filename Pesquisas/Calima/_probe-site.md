@@ -1,12 +1,12 @@
 ---
 title: Calima — probe do site (medido do Mac)
-date: 2026-11-28
+date: 2026-11-29
 area: Calima
 tags: [calima, probe, uptime]
 source: mac-launchagent
 ---
 
-# Probe de `calima.med.br` — 2026-11-28 20:00:31 (America/Sao_Paulo)
+# Probe de `calima.med.br` — 2026-11-29 21:06:37 (America/Sao_Paulo)
 
 > Medido do Mac do Cássio, não da nuvem. O ambiente das Routines tem egress bloqueado
 > para este host. Se o timestamp acima estiver velho, o Mac estava desligado — diga isso
@@ -16,10 +16,10 @@ source: mac-launchagent
 
 | Path | HTTP | Tempo total | TTFB | Bytes | Content-Type |
 |---|---|---|---|---|---|
-| `/` | 200 | 0.115620s | 0.080065s | 54707 B | text/html; charset=UTF-8 |
-| `/manifest.json` | 200 | 0.167464s | 0.166963s | 884 B | application/json; charset=UTF-8 |
-| `/sw.js` | 200 | 0.101518s | 0.090330s | 13970 B | application/javascript; charset=UTF-8 |
-| `/js/app.js` | 200 | 0.130875s | 0.094753s | 98652 B | application/javascript; charset=UTF-8 |
+| `/` | 200 | 1.044155s | 0.917598s | 54707 B | text/html; charset=UTF-8 |
+| `/manifest.json` | 200 | 0.186144s | 0.185266s | 884 B | application/json; charset=UTF-8 |
+| `/sw.js` | 200 | 0.127558s | 0.103077s | 13970 B | application/javascript; charset=UTF-8 |
+| `/js/app.js` | 200 | 0.284738s | 0.274376s | 98652 B | application/javascript; charset=UTF-8 |
 
 ## Compressão (`/css/style.css` com `Accept-Encoding: gzip, br`)
 
@@ -43,9 +43,9 @@ cache-control: public, max-age=0
 content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' wss://calima.med.br https://api.github.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
 content-type: text/html; charset=UTF-8
 cross-origin-opener-policy: same-origin
-date: Sat, 28 Nov 2026 23:00:31 GMT
-etag: W/"d5b3-1a21f1cd910"
-last-modified: Fri, 27 Nov 2026 22:25:14 GMT
+date: Mon, 30 Nov 2026 00:06:18 GMT
+etag: W/"d5b3-1a2249d3808"
+last-modified: Sun, 29 Nov 2026 00:03:33 GMT
 referrer-policy: no-referrer
 strict-transport-security: max-age=15552000
 vary: Cookie
@@ -53,4 +53,5 @@ x-content-type-options: nosniff
 x-frame-options: DENY
 content-length: 54707
 
+curl: (28) Operation timed out after 20071 milliseconds with 0 out of 54707 bytes received
 ```
