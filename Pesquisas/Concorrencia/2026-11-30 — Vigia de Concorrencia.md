@@ -7,6 +7,14 @@ source: routine
 aviso: brief
 ---
 
+> **Correção de 01/12/2026 (iClinic):** este relatório diz que a iClinic não tem IA nem escriba. Está errado: só a página
+> de preços tinha sido citada. Em 01/12/2026, as páginas oficiais diziam que a IA escuta e transcreve a consulta e gera um
+> rascunho do prontuário, e que está **inclusa em todos os planos**, a partir de R$ 99/mês por profissional
+> ([IA](https://iclinic.com.br/funcionalidades/inteligencia-artificial/), [preços](https://www.iclinic.com.br/precos/)).
+> Isso invalida todos os trechos abaixo que dizem "sem escriba" ou "sem IA" sobre a iClinic. A conta de "Pressão de preço"
+> e a recomendação (a) não podem usar essa ausência: a comparação passa a ser com um produto **com** IA. A promoção de
+> R$ 79,66, lida em 30/11, não aparecia em 01/12. Em que data a IA entrou nos planos não foi apurado.
+
 ## TL;DR
 
 - **O EvoluiFácil vende evolução de enfermagem de plantão com passômetro por R$ 29/mês** (R$ 16,33/mês no trimestral). Não tem voz. É o nicho da recomendação (c), agora com 1.226 usuários.
