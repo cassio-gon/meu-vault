@@ -12,7 +12,7 @@ aviso: brief
 - **O Cuidei+ vende telemedicina por assinatura a R$ 19,90/mês por pessoa** (R$ 23,90 no mensal), com clínico 24 h e 17 especialidades sem custo por consulta. É a nova referência de preço que o paciente vê contra a avulsa de R$ 49,90.
 - **O Senado pode votar o PL 931/2026 (IA na saúde) na CAS**: cadastro nacional de sistemas de IA no SUS, avaliação de impacto, pseudonimização "sempre que possível".
 - A Veja expôs software de IA vendido a hospitais sem registro na Anvisa. Calima sem mudança (R$ 49,90); recomendações mantidas.
-- **Estudo do dia: iazzo** (cobertura boa). Melhor sugestão nova: questionário de pré-consulta no portal, que cai no prontuário para revisão (S-001, nota 6).
+- **Estudo do dia: iazzo** (cobertura parcial). Melhor sugestão nova: escutar a consulta presencial inteira, com consentimento e revisão (S-004, nota 7).
 
 > Comparado com o relatório de **2026-11-30**. **Varredura completa:** não (terça; a última foi ontem, 30/11). Reabertas só as páginas de quem apareceu no noticiário.
 > Calima conferido no repo (`origin/main` `83516a4`): R$ 49,90 no site (7 ocorrências), `VENDAVEIS = ['staff']`, `PLANO_STAFF_CENTS` e `CONSULTA_AVULSA_CENTS` com default 4990.
@@ -73,13 +73,14 @@ Reserva: nenhuma página precisou de reserva; tudo veio pelo agente web.
 
 ## Implementações sugeridas
 
-Concorrente estudado: **iazzo** ([iazzo.com.br](https://www.iazzo.com.br/)), cobertura **boa**, ficha em `Pesquisas/Concorrencia/fichas/iazzo.md`. Rodada manual, feita depois do relatório das 04h30.
+Concorrente estudado: **iazzo** ([iazzo.com.br](https://www.iazzo.com.br/)), cobertura **parcial**, ficha em `Pesquisas/Concorrencia/fichas/iazzo.md`. Rodada manual, feita depois do relatório das 04h30. Conferida depois numa sessão local, que acrescentou a S-004.
 
 | ID | Sugestão | Tipo | Visto em (link e evidência) | Calima hoje | Nota | Esforço |
 |---|---|---|---|---|---|---|
+| S-004 | Escutar e transcrever a consulta presencial inteira, com consentimento e revisão | função | [iClinic, ajuda](https://suporte.iclinic.com.br/pt-br/como-utilizar-o-prontu%C3%A1rio-por-voz-no-afya-iclinic) (documentada); [iazzo](https://www.iazzo.com.br/) (só anunciada) | tem em parte: ditado no presencial (`public/js/recorder.js`); as duas pontas só na teleconsulta (`public/js/tele/tele-transcricao.js`) | 7 (4+1+2) | Grande |
 | S-001 | Questionário de pré-consulta no portal; a resposta entra como anotação para o médico revisar, cifrada, sem sobrescrever o que já existe | função | [Feegow](https://ajuda.feegow.com/support/solutions/articles/67000700260-como-enviar-formul%C3%A1rio-de-pr%C3%A9-atendimento-ao-paciente-) e [Amplimed](https://conhecimento.amplimed.com.br/question%C3%A1rios-amplimed) (documentada); [iazzo](https://www.iazzo.com.br/formularios) (só anunciada) | não tem (`public/js/portal/portal-checkin.js` é um botão só) | 6 (2+2+2) | Médio a Grande |
 | S-002 | Dependentes no portal (o responsável acompanha filho ou pai na própria conta) | função | [iazzo, notas da versão 2.0.1](https://apps.apple.com/br/app/iazzo/id6760678662) (documentada) | não tem (uma conta por pessoa, `public/js/portal/portal-auth.js`) | 5 (2+1+2) | Grande |
-| S-003 | Análise de exame laboratorial por IA | função | [iazzo, termos item 10](https://www.iazzo.com.br/termos.html) (documentada, GPT-4o) | não tem; **travada**: apoio à decisão clínica, mesmo motivo da retirada da Sugestão IA (Apple + Anvisa, RDC 657/2022) | 2 (travada) | — |
+| S-003 | Análise de exame laboratorial por IA | função | [iazzo, termos item 10](https://www.iazzo.com.br/termos.html) (documentada, GPT-4o) | a confirmar; **travada**: apoio à decisão clínica, mesmo motivo da retirada da Sugestão IA (Apple + Anvisa, RDC 657/2022) | 2 (travada) | — |
 
 Nenhuma sugestão chegou a 8, então nada entrou em `## Achados`.
 
