@@ -6,7 +6,7 @@ tags: [calima, probe, uptime]
 source: mac-launchagent
 ---
 
-# Probe de `calima.med.br` — 2026-12-01 08:36:03 (America/Sao_Paulo)
+# Probe de `calima.med.br` — 2026-12-01 21:05:58 (America/Sao_Paulo)
 
 > Medido do Mac do Cássio, não da nuvem. O ambiente das Routines tem egress bloqueado
 > para este host. Se o timestamp acima estiver velho, o Mac estava desligado — diga isso
@@ -16,25 +16,41 @@ source: mac-launchagent
 
 | Path | HTTP | Tempo total | TTFB | Bytes | Content-Type |
 |---|---|---|---|---|---|
-| `/` | 200 | 0.383304s | 0.354666s | 54707 B | text/html; charset=UTF-8 |
-| `/manifest.json` | 200 | 0.581286s | 0.580650s | 884 B | application/json; charset=UTF-8 |
-| `/sw.js` | 200 | 0.234005s | 0.222061s | 13970 B | application/javascript; charset=UTF-8 |
-| `/js/app.js` | 200 | 0.263356s | 0.228662s | 98652 B | application/javascript; charset=UTF-8 |
+| `/` | 200 | 0.172175s | 0.171297s | 56656 B | text/html; charset=UTF-8 |
+| `/manifest.json` | 200 | 0.132097s | 0.117343s | 884 B | application/json; charset=UTF-8 |
+| `/sw.js` | 200 | 0.230541s | 0.226900s | 14104 B | application/javascript; charset=UTF-8 |
+| `/js/app.js` | 200 | 0.666410s | 0.600574s | 100050 B | application/javascript; charset=UTF-8 |
 
 ## Compressão (`/css/style.css` com `Accept-Encoding: gzip, br`)
 
 ```
-(nenhum — servidor respondeu sem content-encoding mesmo com Accept-Encoding: gzip, br)
+content-encoding: gzip
 ```
 
 ## Certificado TLS
 
 ```
-(não foi possível ler o certificado)
+notAfter=Feb 21 19:40:10 2027 GMT issuer= /C=US/O=Let's Encrypt/CN=YR2 
 ```
 
 ## Headers de resposta de `/`
 
 ```http
-curl: (7) Failed to connect to calima.med.br port 443 after 155 ms: Couldn't connect to server
+HTTP/2 200 
+accept-ranges: bytes
+alt-svc: h3=":443"; ma=2592000
+cache-control: public, max-age=0
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' wss://calima.med.br https://api.github.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
+content-type: text/html; charset=UTF-8
+cross-origin-opener-policy: same-origin
+date: Wed, 02 Dec 2026 00:05:57 GMT
+etag: W/"dd50-1a231cd2a38"
+last-modified: Tue, 01 Dec 2026 13:30:59 GMT
+referrer-policy: no-referrer
+strict-transport-security: max-age=15552000
+vary: Cookie
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-length: 56656
+
 ```
