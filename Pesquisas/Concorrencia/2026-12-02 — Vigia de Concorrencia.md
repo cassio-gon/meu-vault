@@ -11,6 +11,7 @@ aviso: brief
 
 - **Greenbook entra no radar:** consultório completo com chat clínico de IA, transcrição, teleconsulta e secretária no WhatsApp, a partir de R$ 300/mês (o chat sozinho, R$ 197). Caro perto dos R$ 49,90, mas aposta no que o Calima tirou de propósito: IA que sugere conduta e diagnóstico.
 - Fora isso, sem mudança relevante desde 2026-12-01: nada novo de preço, regulação, Meta ou big tech em pt-BR. Recomendações mantidas.
+- **Estudo do dia: Greenbook** (cobertura parcial). Melhor sugestão nova: repetir uma receita já emitida, abrindo-a preenchida para conferir (S-005, nota 6, esforço pequeno).
 
 > Comparado com o relatório de **2026-12-01**. **Varredura completa:** não (quarta; a última foi 30/11). Reabertas só as páginas de quem apareceu no noticiário.
 > Calima conferido no repo (`origin/main` `bfb9e3e`): R$ 49,90 no site (7 ocorrências), `VENDAVEIS = ['staff']`, `PLANO_STAFF_CENTS` e `CONSULTA_AVULSA_CENTS` com default 4990.
@@ -54,3 +55,18 @@ Checado hoje: 11 buscas (prontuário com IA, secretária no WhatsApp, rodadas, C
 Vistos sem novidade ou fora do foco: iazzo (post de blog novo sobre gravação, já na ficha), Aura e CLINICAPRO e MedWiser (já registrados), Omnifox (agente genérico de WhatsApp, sem preço), Abridge (apoio à decisão para hospitais dos EUA), Nothing Ear (note) (gravador de uso geral).
 
 Reserva: nenhuma página precisou de reserva; tudo veio pelo agente web.
+
+## Implementações sugeridas
+
+Concorrente estudado: **Greenbook** ([greenbookai.com.br](https://greenbookai.com.br/)), cobertura **parcial** (página de venda, planos, 16 artigos da ajuda e termos lidos; as telas do app não abriram), ficha em `Pesquisas/Concorrencia/fichas/greenbook.md`.
+
+| ID | Sugestão | Tipo | Visto em (link e evidência) | Calima hoje | Nota | Esforço |
+|---|---|---|---|---|---|---|
+| S-005 | Repetir um documento já emitido para o mesmo paciente: abre a receita preenchida para conferir e mudar antes de exportar; nunca emite direto | função | [Greenbook, ajuda: duplicar](https://greenbookai.com.br/ajuda/documentos-e-receitas/duplicar-receita-documento) (documentada) | tem em parte: modelos (`public/js/modelos-receita.js`) e última posologia (`public/js/receita-memoria.js`); a receita emitida só tem "Visualizar PDF" e "Assinar" (`public/js/documento-view.js`) | 6 (2+1+3) | Pequeno; não depende da Apple |
+| S-006 | Alerta de interação entre os remédios da receita e os que o paciente já usa, por base de bula | função | [Greenbook, ajuda: renovar pelo chat](https://greenbookai.com.br/ajuda/documentos-e-receitas/renovar-multiplas-receitas-via-chat-do-greenbook) (documentada); [/pro](https://greenbookai.com.br/pro) (só anunciada) | não tem (nada em `public/js/receita-*.js` nem `server/lib`) | — (a confirmar: se Anvisa, RDC 657/2022, e Apple tratam isso como apoio à decisão, como trataram a Sugestão IA) | Grande (falta base de interações) |
+
+Também atualizadas, sem mudar a nota: **S-001** (pré-consulta) ganhou o Greenbook como documentado, mas continua com 3 concorrentes (força 2); **S-004** (escutar a consulta presencial) ganhou o Greenbook como só anunciado, que não conta. Nenhuma sugestão chegou a 8. A C1 eletrônica com numeração do SNCR, que o Greenbook já emite, **já está nas pendências** (Lote 2 do Prontuário v3), então não virou sugestão. O GB Live Insight e o chat que sugere conduta ficaram só na ficha: são a "Sugestão IA" que o Calima retirou em 30/09.
+
+**Design:** não deu para ver o app; as telas do site são maquetes e os vídeos da ajuda não carregaram. Pela ajuda, é um sistema de clínica feito para o computador (menu superior, perfil do paciente com 8 seções, duplicar uma receita em cerca de 6 ações) e, no iPhone, é o site salvo na tela de início. O centro do produto é um chat que opina e uma transcrição que escreve a "Avaliação" sozinha, o contrário do `PRODUCT.md`; vale adaptar só a renovação como cópia em rascunho para conferir.
+
+**Vale criar conta?** Não: sem teste grátis anunciado; só plano pago (a partir de R$ 197; mensal só no cartão) ou demonstração.
