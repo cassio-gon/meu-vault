@@ -11,7 +11,7 @@ aviso: brief
 
 - **Google lançou o MedGemma 2 (03/12):** modelo médico aberto, com uma versão que roda no celular sem internet. Não é escriba pronto nem ditado em pt-BR, mas barateia quem quiser montar um.
 - Fora isso, sem mudança relevante desde 2026-12-03: nada novo em preço, regulação, Meta ou nos escribas brasileiros. Recomendações mantidas.
-- Parte B em andamento (concorrente do dia: MedWiser).
+- **Estudo do dia: MedWiser**, cobertura parcial. Escriba de R$ 199/mês, sem teleconsulta, que manda a consulta ao Gemini, à OpenAI e à Anthropic, sem pseudonimização descrita na política de privacidade. Melhor sugestão nova: guardar no aparelho, cifrado, o ditado que ainda não foi transcrito (S-010, nota 6).
 
 > Comparado com o relatório de **2026-12-03**. **Varredura completa:** não (sexta; a última foi 30/11). Nenhum alvo da lista apareceu no noticiário com mudança, então nenhuma página de preço foi reaberta.
 > Calima conferido no repo (`origin/main` `b3e1248`, novo desde ontem: a teleconsulta longa passa a gerar prontuário, teto de 30 mil para 120 mil caracteres): R$ 49,90 no site (7 ocorrências), `VENDAVEIS = ['staff']`, `PLANO_STAFF_CENTS` e `CONSULTA_AVULSA_CENTS` com default 4990.
@@ -50,3 +50,18 @@ Checado hoje: 11 buscas (prontuário com IA por voz, secretária no WhatsApp, ro
 Vistos sem novidade ou fora do foco: Rivio (agentes de IA no faturamento de hospitais, novo CTO), HiDoctor (conteúdo pago), Dietitian (software de nutrição sem escriba por voz na página inicial), AskMed AI (assistente de perguntas, não escriba), Plenne, PsiNota, Corpora, Dr. Assistente, Dora Health, Santé, CLINICAPRO, Clinia, Cloudia, Secretar.AI, Certu (já registrados).
 
 Reserva: nenhuma página precisou de reserva; tudo veio pelo agente web.
+
+## Implementações sugeridas
+
+Concorrente estudado: **MedWiser** ([medwiser.app](https://www.medwiser.app/)), cobertura **parcial** (site, termos, política de privacidade, central de ajuda sem as respostas e as 5 telas do app na Play Store; o app iOS não foi achado na App Store), ficha em `Pesquisas/Concorrencia/fichas/medwiser.md`.
+
+| ID | Sugestão | Tipo | Visto em (link e evidência) | Calima hoje | Nota | Esforço |
+|---|---|---|---|---|---|---|
+| S-010 | Guardar no aparelho, cifrado, o ditado ainda não transcrito, com aviso "1 ditado não enviado" para transcrever ou descartar | função | [MedWiser, política de privacidade](https://app.medwiser.app/privacy) (documentada: áudio pendente fica no navegador até a transcrição ser confirmada) | tem em parte: o último áudio fica só em memória, com "Tentar transcrever de novo" (`public/js/app.js`, `lastAudioBlob`); fechar a aba ou o app perde o ditado | 6 (2+1+3) | Médio; não depende da Apple |
+| S-011 | Anexar foto ou PDF de exame ao atendimento só para o médico, cifrado, sem enviar ao portal e sem leitura por IA | função | [MedWiser, Google Play](https://play.google.com/store/apps/details?id=com.zennex.medwiser&hl=pt_BR) (vista em tela: botão de câmera ao lado do microfone) | tem em parte: arquivo de exame só vai ao portal do paciente, e só com conta vinculada (`public/js/documentos-paciente-ui.js`) | 5 (2+1+2) | Médio |
+
+Nenhuma nota mudou hoje. O MedWiser entrou como mais uma fonte em S-004 (escutar a consulta inteira, vista em tela; segue nota 8, com três concorrentes), S-006 (alerta de interação, só anunciada; segue a confirmar) e S-003 (exame interpretado por IA, só anunciada; segue travada). Ficaram só na ficha: chat que "valida condutas" (apoio à decisão), perfil do paciente mudado pela IA sem revisão (contraria o `PRODUCT.md`), login com Google ou Apple (quebraria o "servidor nunca vê a senha") e resumo automático do paciente (só anunciado). Teleconsulta, agenda e portal: o MedWiser não tem, e os termos dizem que ele não é telessaúde nem prontuário.
+
+**Design:** a tela de gravação do app é boa e próxima do Calima: um microfone grande, um botão de câmera ao lado, cronômetro e onda enquanto grava, selo "Sincronizado" ao fim (vista em tela, Play Store). O resto não está à vista: SOAP, revisão e documentos só aparecem em montagens do site, e a central de ajuda não mostra as respostas. O aviso de cookies cobre meia tela do site no celular.
+
+**Vale criar conta?** Não: o teste exige cartão (7 dias no site, 30 dias nos termos), e os termos proíbem engenharia reversa e automações não autorizadas.
