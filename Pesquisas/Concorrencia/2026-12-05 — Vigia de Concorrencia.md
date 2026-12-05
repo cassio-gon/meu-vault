@@ -13,7 +13,7 @@ aviso: brief
 - **ClinistIA (novo):** secretária de IA no WhatsApp com prontuário simples, de R$ 149,90 a R$ 1.399,90/mês. O piso de mercado para o add-on segue no Dr. Agenda (R$ 70).
 - **Meta Muse chegou ao Brasil (03/12):** agente pessoal grátis, também no WhatsApp. É para o consumidor, não para a clínica. Corrige o relatório de 02/12, que dizia "sem data para o Brasil".
 - Fora isso, sem mudança relevante desde 2026-12-04 em preço, regulação ou escribas brasileiros.
-- Estudo do dia (Parte B): em andamento; atualizado mais abaixo.
+- **Estudo do dia: CliniqMais**, cobertura parcial (ajuda inteira aberta, sem tela real). Nenhuma sugestão nova com nota alta: a melhor nova é o pedido do paciente pelo portal (S-012, nota 5). Com o CliniqMais, sobem a escuta da consulta inteira (S-004, 9), a pré-consulta (S-001, 7) e o ditado guardado no aparelho (S-010, 7).
 
 > Comparado com o relatório de **2026-12-04**. **Varredura completa:** não (sábado; a última foi 30/11). Nenhum alvo da lista apareceu no noticiário com mudança, então nenhuma página de preço da lista foi reaberta.
 > Calima conferido no repo (`origin/main` `b3e1248`, sem commit novo desde ontem): R$ 49,90 no site, `VENDAVEIS = ['staff']`, `PLANO_STAFF_CENTS` e `CONSULTA_AVULSA_CENTS` com default 4990.
@@ -58,3 +58,20 @@ Checado hoje: 8 buscas (prontuário com IA por voz, secretária no WhatsApp, rod
 Vistos sem novidade ou fora do foco: Voa Health/Charcot (reportagem de expansão, sem função nova além do MCP de 03/12), MedGemma 2 (já registrado), Google Cloud Gemini para saúde (só nos EUA), Skedia (1ª rodada, fora do foco), Roger Healthcare (EUA, atendimento domiciliar), Rivio, iazzo (post de blog), Health Voice, Versatilis, Villo, RMED, HumanTrack e ClinicSuite (sistemas, sem novidade datada), Densya e Oi Clin (secretária odontológica, a confirmar depois), Secretar.AI, Certu, Klinity.
 
 Reserva: nenhuma página precisou de reserva; tudo veio pelo agente web.
+
+## Implementações sugeridas
+
+Concorrente estudado: **CliniqMais** ([cliniqmais.com](https://cliniqmais.com/)), cobertura **parcial** (planos, termos, prontuário por voz, central de ajuda aberta com Atendimento, IA, Telemedicina, Portal e Pré-consulta; nenhum app nas lojas e nenhuma tela real), ficha em `Pesquisas/Concorrencia/fichas/cliniqmais.md`.
+
+| ID | Sugestão | Tipo | Visto em (link e evidência) | Calima hoje | Nota | Esforço |
+|---|---|---|---|---|---|---|
+| S-012 (nova) | Pedido do paciente pelo portal (renovar receita, pedir documento, avisar piora), cifrado para o médico, que decide; nada sai sozinho | função | [CliniqMais, ajuda: Portal do Paciente](https://cliniqmais.com/central-de-ajuda/portal-do-paciente) (documentada) | não tem: o portal não tem pedido do paciente (`public/js/portal/`, `server/routes/portal*.js`) | 5 (2+1+2) | Médio; não depende da Apple |
+| S-004 (subiu) | Escutar e transcrever a consulta presencial inteira, com consentimento e revisão | função | [CliniqMais, ajuda: Atendimento](https://cliniqmais.com/central-de-ajuda/atendimento) (documentada: "Escuta Ativa"), somado a iClinic, Consultório Fácil e MedWiser | tem em parte: as duas vozes só na teleconsulta (`public/js/tele/tele-transcricao.js`) | 9 (4+3+2), era 8 | Grande |
+| S-001 (subiu) | Questionário de pré-consulta no portal, que entra como anotação para o médico revisar | função | [CliniqMais, ajuda: Pré-consulta](https://cliniqmais.com/central-de-ajuda/pre-consulta-e-escalas) (documentada), somado a Feegow, Amplimed e Greenbook | não tem: check-in de um botão (`public/js/portal/portal-checkin.js`) | 7 (2+3+2), era 6 | Médio a Grande |
+| S-010 (subiu) | Guardar no aparelho, cifrado, o ditado ainda não transcrito | função | [CliniqMais, ajuda: Atendimento](https://cliniqmais.com/central-de-ajuda/atendimento) (documentada: "Reprocessar Áudio"), somado ao MedWiser | tem em parte: só em memória (`lastAudioBlob`, `public/js/app.js`) | 7 (2+2+3), era 6 | Médio |
+
+A S-004 já tinha nota 8 desde 01/12, então não volta aos Achados. Ficaram só na ficha: aceite do médico com "informar o paciente" e "registros de risco" no assistente (D2 e D1 da CFM 2.454, em espera por ordem do Cássio); confirmação automática por WhatsApp (modelo pago da Meta, vetado); modo guiado por cliques, financeiro e painel de chat (contrariam o `PRODUCT.md`); diário do paciente (saúde mental, longe do plantão); evolução finalizada travada com correção versionada e pauta da próxima consulta (a confirmar no código, fora do limite de hoje). O CliniqMais diz que o assistente dele **não** avalia interação nem sugere CID ou conduta, por isso não entrou como fonte da S-006 nem da S-003.
+
+**Design:** pela ajuda, o fluxo é bem pensado: a gravação que falhou não perde a consulta, e a pré-consulta entra na evolução com um botão, sem a secretária ver as respostas (documentada). As únicas "telas" são ilustrações do site com "DADOS FICTÍCIOS": menu de 5 itens e abas por paciente, estrutura de ERP mais densa que a do Calima. Não deu para ver o app de verdade nem a versão no celular (só navegador, sem app nas lojas).
+
+**Vale criar conta?** Não: a ajuda pública já mostra quase tudo. Para registro: o plano grátis não pede cartão, mas exige CRM/CRP ativo, e os termos permitem limitar "uso automatizado" ([termos](https://cliniqmais.com/termos)); não achei cláusula sobre concorrente ou cópia.
