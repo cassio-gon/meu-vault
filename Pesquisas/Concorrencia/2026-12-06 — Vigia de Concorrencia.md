@@ -13,6 +13,7 @@ aviso: brief
 - **Dr. Minuto (novo):** teleconsulta ao paciente cobrada por minuto, R$ 7/min. A consulta de 5 min sai por R$ 35, abaixo dos R$ 49,90 da avulsa do Calima.
 - **Feegow refez o prontuário:** cada consulta vira um "episódio", que salva sozinho 1,5 s depois de cada digitação, com ditado e a IA Noa dentro. O Calima já guarda o texto no aparelho, mas não o áudio (S-010).
 - Fora isso, sem mudança relevante desde 2026-12-05 em preço de escriba, regulação ou WhatsApp.
+- **Estudo do dia: EvoluiFácil** (evolução de enfermagem de plantão, R$ 29/mês), cobertura parcial. Melhor sugestão nova: passar vários casos de uma vez no fim do plantão (S-013, nota 6). A calculadora de drogas vasoativas (S-014) ficou a confirmar por causa da Anvisa.
 
 > Comparado com o relatório de **2026-12-05**. **Varredura completa:** não (domingo; a última foi 30/11, há 6 dias). Nenhum alvo da lista apareceu no noticiário com mudança de preço, então nenhuma página de preço da lista foi reaberta.
 > Calima conferido no repo (`origin/main` `b3e1248`, sem commit novo desde 05/12): R$ 49,90 no site, `VENDAVEIS = ['staff']`, `PLANO_STAFF_CENTS` e `CONSULTA_AVULSA_CENTS` com default 4990.
@@ -59,3 +60,19 @@ Checado hoje: 9 buscas (prontuário com IA por voz, secretária no WhatsApp, rod
 Vistos sem novidade ou fora do foco: TI Inside (texto patrocinado sobre IA dentro do prontuário, sem produto novo), Voa/Charcot (uso dobrou em dois meses; blog sem função nova desde o MCP de 30/11), MedGemma 2 (já registrado em 04/12), Innovaccer com Grok Voice (EUA), Rivio e Skedia (já registrados), Klinity, RMED, iazzo (post de blog), Moderna by Benner e Versatilis (páginas sem novidade datada), Clinia, Cloudia, Certu, Super Márcia, ClinistIA e Secretar.AI (já registrados).
 
 Reserva: nenhuma página precisou de reserva; tudo veio pelo agente web.
+
+## Implementações sugeridas
+
+Concorrente estudado: **EvoluiFácil** ([evoluifacil.com.br](https://www.evoluifacil.com.br/)), cobertura **parcial** (site inteiro, 57 páginas no mapa: capa, 33 modelos com as perguntas, 27 ferramentas, hospitais, faculdades, termos e privacidade; app atrás de login e não achado nas lojas; telas reais só das calculadoras abertas). Ficha em `Pesquisas/Concorrencia/fichas/evoluifacil.md`.
+
+| ID | Sugestão | Tipo | Visto em (link e evidência) | Calima hoje | Nota | Esforço |
+|---|---|---|---|---|---|---|
+| S-013 (nova) | Passar o plantão inteiro de uma vez: escolher vários atendimentos de hoje, cada um com a sua pendência, e mandar ao colega num só envio; ele aceita caso a caso | função | [EvoluiFácil, página inicial](https://www.evoluifacil.com.br/) (só anunciada: "o passômetro sai pronto") | tem em parte: um caso por vez (`public/js/handover-ui.js`, `server/routes/handovers.js`); a multisseleção ficou para a v2 na spec de 16/07 | 6 (3+0+3) | Médio; não depende da Apple |
+| S-014 (nova) | Calculadora de drogas vasoativas e gotejamento só no navegador: dose prescrita em mL/h e o contrário, sem sugerir dose | função | [EvoluiFácil, drogas vasoativas](https://www.evoluifacil.com.br/ferramentas/drogas-vasoativas) (vista em tela) | não tem (nenhuma conta de dose em `public/js/`; `public/js/scores.js` só tem escores) | — (a confirmar: no iOS a regra 1.4.2 da App Store barra; falta saber se a Anvisa, pela RDC 657/2022, trata calculadora de dose como dispositivo médico) | Pequeno a Médio |
+| S-004 (nova fonte) | Escutar e transcrever a consulta presencial inteira | função | [Feegow, ajuda do novo prontuário](https://ajuda.feegow.com/support/solutions/articles/67000758004-novo-prontu%C3%A1rio-feegow-atendimento-epis%C3%B3dio-notas-e-faq) (documentada) | tem em parte: as duas vozes só na teleconsulta (`public/js/tele/tele-transcricao.js`) | 9 (4+3+2), sem mudança | Grande |
+
+Ficaram só na ficha: questionário de toques no lugar da voz (contraria a escolha do `PRODUCT.md`); modelos e escalas de enfermagem (o Calima ainda não tem conta de enfermagem); diagnóstico de enfermagem sugerido pelo app (o equivalente médico foi retirado em 30/09 por Apple e Anvisa); calculadoras grátis no site e "tempo medido por evolução" (são aquisição e marketing, assunto da agência).
+
+**Design:** o que dá para ver de verdade são as calculadoras abertas, e elas são boas: lista grande de opções com o ponto à direita, uma folha fixa embaixo dizendo o que falta preencher e a conta com as fontes no fim ([print do Glasgow](https://agente.cassiogon.tech/prints/54c31b25e49d0c8c38cad22b154eedf0.jpg)). O resto do site é landing de infoproduto (vídeo que toca sozinho, botão de compra a cada seção, mascote). Não deu para ver o app, a revisão nem o passômetro: as "telas" do site são animações.
+
+**Vale criar conta?** Não: não há teste grátis e entrar exige pagar a assinatura pela Hotmart. Os termos não pedem registro profissional nem falam de robôs, concorrente ou cópia.
