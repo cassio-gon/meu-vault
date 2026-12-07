@@ -14,6 +14,7 @@ aviso: brief
 - **Teleconsulta avulsa a R$ 29,90** (Samaris, Octa, Pronto Doutor): os R$ 49,90 do Calima ficam no teto do pronto atendimento genérico.
 - **iClinic troca a Black pela "Campanha de Dezembro":** 30 dias grátis e até 40% no anual. Feegow, Doctoralia Pro e Ninsaúde publicaram preço pela primeira vez.
 - Varredura completa de segunda: 56 alvos lidos, 0 escriba novo abaixo de R$ 49,90; WebDiet baixou o Premium para R$ 49,90 nos 3 primeiros meses.
+- **Estudo do dia: ClinistIA** (secretária de IA no WhatsApp com prontuário simples, de R$ 149,90 a R$ 1.399,90), cobertura parcial. Sem ditado, sem receita ICP-Brasil e sem teleconsulta própria. Melhor sugestão nova: alerta clínico fixo na ficha do paciente (S-015, nota 7).
 
 > Comparado com o relatório de **2026-12-06**. **Varredura completa:** sim (segunda-feira; a anterior foi em 30/11).
 > Calima conferido no repo (`origin/main` `b3e1248`, sem commit novo desde 05/12): R$ 49,90 no site, `VENDAVEIS = ['staff']`, `PLANO_STAFF_CENTS` e `CONSULTA_AVULSA_CENTS` com default 4990.
@@ -141,3 +142,19 @@ Checado hoje: 12 buscas (prontuário com IA por voz, secretária no WhatsApp, ro
 Vistos sem novidade ou fora do foco: HiDoctor LIVE, Santé, Tivita, Klinity, MEDX e Secretária IA (usesecretariaia), já registrados; Skedia (rodada, já registrada); Lauduz Telekit 3.0 (SUS, fora do foco); Teledoc e Ouro Verde (já registrados); SmartDoctor (novidades sem IA nova).
 
 Reserva: 3 páginas foram para a reserva (PsicoManager e Freed no Firecrawl, porque o agente web estourou o tempo; Einstein Conecta também falhou no Firecrawl). O resto veio pelo agente web. Nenhuma página tentou dar ordens.
+
+## Implementações sugeridas
+
+Concorrente estudado: **ClinistIA** ([clinistia.com.br](https://clinistia.com.br/)), cobertura **parcial** (site inteiro, planos com comparativo, transparência da IA, termos e privacidade lidos inteiros, posts do blog por amostra; sem app nas lojas e sem central de ajuda; telas do painel só em montagem, tela real só a de login). Ficha em `Pesquisas/Concorrencia/fichas/clinistia.md`.
+
+| ID | Sugestão | Tipo | Visto em (link e evidência) | Calima hoje | Nota | Esforço |
+|---|---|---|---|---|---|---|
+| S-015 (nova) | Alerta clínico fixo na ficha do paciente ("alergia a dipirona", "anticoagulado"), cifrado, mostrado no topo da ficha e ao iniciar ou reavaliar o atendimento; sem conferência automática e sem IA | função | [ClinistIA, sobre](https://clinistia.com.br/sobre) (documentada); [Consultório Fácil, ajuda da Lina](https://consultoriofacil.com.br/ajuda/lina) (documentada, 03/12) | tem em parte: alergia só dentro de cada atendimento, levada pela reavaliação (`public/js/prontuario-secoes.js`); a ficha não guarda alerta (`public/js/paciente-ficha.js`) | 7 (2+2+3) | Pequeno a Médio; não depende da Apple |
+| S-001 (nova fonte) | Questionário de pré-consulta no portal | função | [ClinistIA, sobre](https://clinistia.com.br/sobre) (documentada: anamnese por link) | não tem (`public/js/portal/portal-checkin.js` é check-in de um botão) | 7 (2+3+2), sem mudança | Médio a Grande |
+| S-012 (nova fonte) | Pedido do paciente pelo portal | função | [Direct Doc](https://radardigitalbrasilia.com.br/brasil/healthtech-lanca-aplicativo-para-acompanhamento-pos-consulta-mirando-mercado-de-635-mil-medicos/) (só anunciada; não conta na nota) | não tem | 5 (2+1+2), sem mudança | Médio |
+
+Ficaram só na ficha: o assistente de negócio que propõe ações (painel de gestão, que o `PRODUCT.md` rejeita); tela para o médico ajustar o tom da secretária (já é o passo 4 do roteiro do add-on); filtro de fornecedor e currículo (conforto, valor baixo); login sem senha (contraria o invariante 2 do calima: a chave nasce da senha); orçamento e comprovante de Pix (o Calima cobra pelo Asaas); demo pública e página de transparência da IA (assunto da agência). Registro selado e passar para humano o Calima já tem.
+
+**Design:** o site é limpo (preto, branco e cinza, rótulos em mono) e põe o alerta "pediu para falar com você" no topo do painel, antes dos números, que é a ordem certa. Mas o painel, que só aparece em montagem com dados inventados, tem uns 15 itens na barra lateral e cara de ERP de gestão. Não deu para ver o app real nem o celular: só a tela de login ([print](https://agente.cassiogon.tech/prints/59e92d61d3e5993b2b9e2a1eae646b28.jpg)).
+
+**Vale criar conta?** Não: o teste de 7 dias pede cartão. Os termos não exigem registro profissional e proíbem engenharia reversa e "coleta excessiva de dados", sem cláusula sobre robôs ou concorrente.
