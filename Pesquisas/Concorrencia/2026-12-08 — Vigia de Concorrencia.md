@@ -12,7 +12,7 @@ aviso: brief
 - **ZenClinic, novo no vigia: sistema completo com transcrição por IA e teleconsulta a R$ 59,90 por profissional, ou R$ 47,92/mês no anual.** É o primeiro tudo-em-um com escriba incluído que fica abaixo dos R$ 49,90 do Calima (no anual). Não tem teste grátis: só demonstração e 30 dias de garantia.
 - **Voa Health divulga números:** 264.932 consultas e 222.604 documentos gerados por IA em setembro; o assistente Charcot dobrou as mensagens em dois meses (2.587 usuários).
 - Fora isso, sem mudança relevante desde 2026-12-07 (regulação, Meta, escribas globais e teleconsulta ao paciente sem novidade).
-- Estudo do dia (Parte B): em andamento; esta linha é atualizada na Etapa 2.
+- **Estudo do dia: ZenClinic** (cobertura parcial). Sem sugestão de nota 8 ou mais; a melhor nova é a S-016, escalas PHQ-9, GAD-7 e WHO-5 junto dos escores do navegador (nota 6). O bloqueio de agenda que ele tem já está nas pendências do Calima.
 
 > Comparado com o relatório de **2026-12-07**. **Varredura completa:** não (terça-feira; a última completa foi em 07/12). Só as páginas de quem apareceu no noticiário foram reabertas.
 > Calima conferido no repo (`origin/main` `b3e1248`, sem commit novo desde 05/12): R$ 49,90 no site, `VENDAVEIS = ['staff']`, limite do teste de 10 por dia.
@@ -53,3 +53,19 @@ Checado hoje: 11 buscas (prontuário por voz, secretária no WhatsApp, rodadas, 
 Vistos sem novidade ou fora do foco: HiDoctor LIVE (artigo da TI Inside de 03/12, já registrado), Santé, Versatilis, Moderna, RMED, ClinicSuite, Ordexa, Villo, Secretar.AI, MEDX, usesecretariaia, Certu, ICOM, THM Saúde, Teledoc, LoopMed, Consultar Médico, Doutor Chamada (já registrados); Suridata e Rivio (operadora e hospital, fora do foco); Keikku (plataforma clínica lançada na América Latina em agosto, sem sinal de Brasil nem de pt-BR nos resultados da busca; página não aberta); Clique Consulta (R$ 69,90, acima do Calima); SPRY (escriba de reabilitação nos EUA, sem pt-BR).
 
 Reserva: nenhuma página precisou de reserva; tudo veio pelo agente web. Nenhuma página tentou dar ordens.
+
+## Implementações sugeridas
+
+Concorrente estudado: **ZenClinic** ([zenclinic.com.br](https://www.zenclinic.com.br/)), cobertura **parcial** (preços, 8 páginas de funcionalidade, novidades, guia de horários com prints da ajuda, segurança, sobre e termos lidos; tour do site com dados fictícios; nenhuma tela real do prontuário, da gravação ou da teleconsulta; nenhum app nas lojas). Ficha em `Pesquisas/Concorrencia/fichas/zenclinic.md`.
+
+| ID | Sugestão | Tipo | Visto em (link e evidência) | Calima hoje | Nota | Esforço |
+|---|---|---|---|---|---|---|
+| S-016 (nova) | Escalas de rastreio PHQ-9, GAD-7 e WHO-5 junto dos escores do navegador, com o total e a faixa no texto; para médico, fora do app iOS | função | [ZenClinic, novidades](https://www.zenclinic.com.br/novidades) (documentada, 02/12) | tem em parte: qSOFA, Glasgow, CURB-65, Wells e EVA só no navegador (`public/js/scores.js`, `public/js/app.js`) | 6 (2+1+3) | Pequeno; não depende da Apple |
+| S-017 (nova) | Bate-papo de texto na sala da teleconsulta, ponta a ponta pelo WebRTC, sem passar pelo servidor | função | [Consultório Fácil, ajuda: Teleconsulta](https://consultoriofacil.com.br/ajuda/teleconsulta) (documentada); [ZenClinic](https://www.zenclinic.com.br/funcionalidades/teleconsulta) (só anunciada, não conta) | não tem (`public/js/tele/`, `public/js/portal/portal-sala.js`) | 5 (2+1+2) | Médio; não depende da Apple |
+| S-004 (nova fonte) | Escutar e transcrever a consulta presencial inteira | função | [ZenClinic, transcrição](https://www.zenclinic.com.br/funcionalidades/transcricao-ia) (só anunciada) | tem em parte | 9 (4+3+2), sem mudança | Grande |
+
+Ficaram só na ficha: horário do médico e bloqueio de férias e plantão na grade do portal (**já está nas pendências**: "Grade de horários do paciente não olha a agenda do médico", com o comentário em `server/lib/agenda-paciente.js`); aviso aos pacientes marcados quando o dia fecha (depende do item anterior); segurar nova marcação depois de falta (a teleconsulta do Calima é paga antes, valor baixo); lista de espera (conforto, um só concorrente); compartilhar a tela na teleconsulta (valor baixo); portal sem senha (a chave do paciente nasce da senha); painel do dia e relatórios (cara de ERP, que o `PRODUCT.md` rejeita). QR nos documentos e opção de não receber mensagens o Calima já cobre (validador do ITI e lista de descadastrados).
+
+**Design:** a ajuda é o ponto forte: cada guia abre com uma resposta curta, passos com o nome exato dos botões e print da tela real (conta "Carlos Demo"), e a janela de horários avisa quando o horário difere do que a IA usa, com o conserto num clique ([print](https://agente.cassiogon.tech/prints/c7a55131f56dfc816f33111cef386217.jpg)). O produto, pelo tour (simulação com dados fictícios, [print](https://agente.cassiogon.tech/prints/5a7b028216f2415ec6afae2aef671367.jpg)), é agenda de recepção com painel e relatórios. Não deu para ver o prontuário, a gravação, a teleconsulta nem o celular.
+
+**Vale criar conta?** Não: não há teste grátis, só demonstração com a equipe de vendas. Os termos (06/12/2026) pedem dados verídicos e não falam de robôs, engenharia reversa, concorrente ou registro profissional.
