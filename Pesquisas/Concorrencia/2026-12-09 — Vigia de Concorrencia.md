@@ -13,6 +13,7 @@ aviso: brief
 - **Secretária no WhatsApp a R$ 99,90/mês como módulo:** a Gestek (sistema de clínica de estética) cobra exatamente o preço em estudo do add-on do Calima, com 300 conversas por mês e API oficial da Meta.
 - **Voa conectou o prontuário também ao Claude** (07/12), pelo mesmo servidor MCP que já usava com o ChatGPT.
 - Fora isso, sem mudança relevante desde 2026-12-08 (CFM, Anvisa, ANPD, Meta e escribas globais sem novidade).
+- **Estudo do dia: Divam** (terapia online com gestão grátis, cobertura parcial). Sem sugestão de nota 8 ou mais; as melhores novas são a S-018 (orientações ao paciente no portal, a partir da Conduta ditada) e a S-019 (selo "transcrição ligada" na sala do paciente), ambas nota 6.
 
 > Comparado com o relatório de **2026-12-08**. **Varredura completa:** não (quarta-feira; a última completa foi em 07/12). Só as páginas de quem apareceu no noticiário foram reabertas.
 > Calima conferido no repo (`origin/main` `b3e1248`, sem commit novo desde 03/12): R$ 49,90 no site, `VENDAVEIS = ['staff']`, limite do teste de 10 por dia.
@@ -59,3 +60,18 @@ Checado hoje: 11 buscas (prontuário com IA, secretária no WhatsApp, rodadas, C
 Vistos sem novidade ou fora do foco: Voa (números do Charcot, registrados em 08/12), Heidi (rodada de US$ 340 mi é de setembro), Suridata e Rivio (operadora e hospital), Skedia, FluKAI, Clinia, Klinity, DoctorAssistant, Pronova, HiDoctor LIVE, Santé, CLINICAPRO, WhatsMED, Teli, Ouro Verde, LoopMed, Consultar Médico (já registrados); Live Doctor (assinatura do paciente a R$ 69,90/mês, acima do Calima); Ergo IA e Wordchats (atendimento genérico, sem preço lido).
 
 Reserva: nenhuma página precisou de reserva; tudo veio pelo agente web. Nenhuma página tentou dar ordens.
+
+## Implementações sugeridas
+
+Concorrente estudado: **Divam** ([divam.com.br](https://divam.com.br/)), cobertura **parcial** (páginas de profissionais, psicólogo, psiquiatra, pacientes e preços; termos do paciente inteiros; Google Play com telas e avaliações; sem painel do profissional, sem ajuda, termos do profissional não carregaram). Ficha em `Pesquisas/Concorrencia/fichas/divam.md`.
+
+| ID | Sugestão | Tipo | Visto em (link e evidência) | Calima hoje | Nota | Esforço |
+|---|---|---|---|---|---|---|
+| S-019 (nova) | Selo "transcrição ligada" na sala do paciente enquanto a teleconsulta do médico é transcrita; some quando para; não aparece na sessão da psicóloga | design | [Divam, termos 19.4 (e)](https://divam.com.br/termos) (documentada) | tem em parte: consentimento antes de entrar (`public/js/portal/portal-sala.js`); nada na tela durante a chamada | 6 (2+1+3) | Pequeno; não depende da Apple |
+| S-018 (nova) | Orientações ao paciente no portal, tiradas da Conduta ditada, sem reescrita da IA; o médico edita e envia | função | [Divam, termos 19.6](https://divam.com.br/termos), [MedWiser, termos 11](https://app.medwiser.app/terms), [Consultório Fácil, ajuda da Lina](https://consultoriofacil.com.br/ajuda/lina) (as três documentadas) | tem em parte: orientações ficam na Conduta (`server/lib/prontuario-prompt.js`); ao portal só sobe arquivo ou receita (`public/js/documentos-paciente-ui.js`) | 6 (2+2+2) | Médio; não depende da Apple |
+
+Ficaram só na ficha: "sugestões de abordagem" pela IA (conduta sugerida, travaria como a S-003); IA de compliance que lê a transcrição atrás de desintermediação (contraria o invariante 2 do `CLAUDE.md` do calima); horário e bloqueio na grade do portal (**já está nas pendências**); lembrete por WhatsApp (avisos do Calima só por e-mail); pacotes de sessões ao paciente (plano mensal desligado em 14/09/2026, `docs/superpowers/specs/2026-09-14-plano-paciente-desligado-design.md`); marketplace, busca pública e indicação cruzada (mudam o modelo de negócio); histórico entre profissões diferentes (só anunciado, esbarra no sigilo).
+
+**Design:** a página de venda é de captação (simulador de ganho, números grandes, tabela contra concorrentes, faixa fixa de "baixe o app" no celular, [print](https://agente.cassiogon.tech/prints/00fd8e5e9791510b3e3bc54c4b8e04bf.jpg)); as telas da loja são de divulgação, com lista de psicólogos e conversa em bolhas ([print](https://agente.cassiogon.tech/prints/129bc7ef395ce460de7eb9de1420f237.jpg)). O ponto bom são os termos: dizem em linguagem direta que "sem gravação" não quer dizer "sem transcrição", quanto tempo a transcrição fica (90 dias) e o que o paciente vê. Não deu para ver o painel do profissional nem a sala.
+
+**Vale criar conta?** Não: os planos de psiquiatra estão "Em breve" e o de psicólogo exige CRP validado; os termos do paciente proíbem automatizar acesso e copiar a plataforma (cláusulas 22 e 23.3); os termos do profissional não foram lidos.
