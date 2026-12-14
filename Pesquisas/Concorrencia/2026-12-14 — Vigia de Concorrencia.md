@@ -13,6 +13,7 @@ aviso: brief
 - **Serena Notes (escriba de saúde mental) foi notificada na Anvisa como software dispositivo médico** e vende hipótese diagnóstica e conduta. É o caminho regulatório que o Calima evitou ao trazer de volta a Sugestão IA (10/12) como "não é dispositivo médico".
 - **PL da interoperabilidade aprovado na Câmara (08/12):** cópia digital gratuita do prontuário e histórico de acessos viram direito do paciente; volta ao Senado, com prazo maior para autônomos.
 - Varredura completa de segunda: cerca de 60 alvos e **nenhum preço de tabela mudou**. Clinicorp publicou preço (IA a partir de R$ 468,90), o Recinto trocou a licença por assinatura (R$ 99,90) e a Singulare subiu o teste para 30 dias.
+- **Estudo do dia: Pulso** (sistema de clínica grátis e aberto, cobertura parcial). Sem sugestão nova com nota: a única nova, a S-026 (cópia do prontuário de um paciente só, pensando no PL da interoperabilidade), ficou a confirmar; a lista de problemas fixa na ficha reforçou a S-015.
 
 > Comparado com o relatório de **2026-12-13**. **Varredura completa:** sim (segunda-feira; a anterior foi em 07/12).
 > Calima conferido no repo (`origin/main` `868d767`, sem commit novo desde 10/12): R$ 49,90 no site, `VENDAVEIS = ['staff']`, `PLANO_STAFF_CENTS` e `CONSULTA_AVULSA_CENTS` com default 4990.
@@ -90,3 +91,20 @@ Checado hoje: 10 buscas (prontuário com IA, secretária no WhatsApp, CFM, rodad
 Vistos sem novidade ou fora do foco: Telemedy (escriba dentro de software de telemedicina, só posts de Instagram, sem página oficial lida); Agentes Clinicorp IA no BGEx (já registrados em 11/12); Cora da Clinia, Aria, Viki (Leadclinic), Wortic, FF.AI, Aurora (secretárias para clínica, sem preço novo); Suridata (rodada já registrada); RMED, HiDoctor, ClinicSuite, Iatra, Clinu (já registrados).
 
 Reserva: 3 páginas precisaram de reserva (PsicoManager e Freed no Firecrawl, porque o agente web estourou o tempo e a cota da nuvem dele acabou; Einstein Conecta falhou também no Firecrawl). Nenhuma página tentou dar ordens.
+
+## Implementações sugeridas
+
+Concorrente estudado: **Pulso** ([github.com/matheusmongarde/pulse](https://github.com/matheusmongarde/pulse)), cobertura **parcial** (README inteiro com as atualizações de 05 e 09/12, 10 prints de tela do produto com dados de demonstração e o código da IA do WhatsApp; sem telas de celular, sem app nas lojas, termos não lidos inteiros). Ficha em `Pesquisas/Concorrencia/fichas/pulso.md`.
+
+| ID | Sugestão | Tipo | Visto em (link e evidência) | Calima hoje | Nota | Esforço |
+|---|---|---|---|---|---|---|
+| S-026 (nova) | Cópia do prontuário de um paciente só, a partir da ficha: PDF decifrado no aparelho com a ficha e todos os atendimentos dele, pelo motor do "exportar tudo" | função | [Pulso, README: Baixar dados](https://github.com/matheusmongarde/pulse#lgpd-termos-e-privacidade) (documentada) | a confirmar: `public/js/exportar-tudo.js` exporta a conta inteira; não achei o botão por paciente em `public/js/paciente-ficha.js`, mas o arquivo de pendências cita exportação "só por paciente" | — (falta confirmar se já existe) | Pequeno; não depende da Apple |
+
+Evidência nova sem mudar a nota: S-001 (triagem por link, documentada), S-011 (abas Exames e Anexos, vista em tela) e S-015 (lista "Problemas do paciente" fixa na ficha, vista em tela); S-016 ganhou a Serena Notes, só anunciada, que não conta.
+
+Ficaram só na ficha: site da clínica com sinal no Pix, recepção e caixa, TV da recepção, BPA do SUS, financeiro e CRM Kanban (fora do escopo ou cara de ERP, que o `PRODUCT.md` rejeita); mapa do corpo em 3D (enfeite para quem dita); teto de gasto da IA e perfis por função (não se aplicam: no Calima a IA é custo da casa e cada profissional tem a sua DEK); arquivar paciente por 20 anos e registro de auditoria (a confirmar, baixo valor hoje; a trilha de acessos só vira obrigação se o PL passar no Senado). Agendar, remarcar, secretária no WhatsApp com passagem para humano e escriba por voz o Calima já tem, e o Pulso não mostra escriba.
+
+**Design:** o Pulso é bonito e coerente, mas é ERP de computador: barra lateral com uns 15 itens e uma tela inicial que abre com dinheiro ("caixa garantido", "dinheiro em risco") antes da agenda. No prontuário, o "valor em jogo" aparece acima da clínica. O que funciona: a lista de problemas pendentes e resolvidos, de um toque, e a barra fixa "Em atendimento / Finalizar atendimento" ([print do prontuário](https://agente.cassiogon.tech/prints/2e7325db7b0a596841558c5892d0cac3.jpg)). A versão no celular não deu para ver.
+
+**Vale criar conta?** Não: não existe conta; código e telas são públicos (licença MIT).
+
