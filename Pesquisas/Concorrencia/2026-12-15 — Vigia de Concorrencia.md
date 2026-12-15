@@ -13,6 +13,7 @@ aviso: brief
 - **Mederi, prontuário com IA para o médico que atende em várias clínicas:** R$ 95, 150 e 250/mês, Free até 30 pacientes, e o teste de 14 dias pede cartão. O escriba ainda está "em desenvolvimento". É o público do Calima com um preço três vezes maior.
 - **Synapps Saúde, ERP de clínica com uma IA de hipóteses e condutas com CID chamada "Hippocrates"**, de R$ 199 a R$ 999 mais R$ 149 por profissional. O nome bate com o rótulo interno do plano do Calima (Hipócrates).
 - Fora isso, sem mudança de preço nos alvos de sempre. A Voa pôs o MCP dela no Codex, e a Microsoft trocou o motor de transcrição do Dragon Copilot (59 línguas, ainda sem o Brasil).
+- **Estudo do dia: Serena Notes** (cobertura parcial: só páginas de venda e termos, nenhuma tela do produto). Nenhuma sugestão nova: o que ela faz e o Calima não faz é apoio clínico ou já está previsto na spec do piloto de psicologia.
 
 > Comparado com o relatório de **2026-12-14**. **Varredura completa:** não (terça-feira; a última foi em 14/12).
 > Calima conferido no repo (`origin/main` `d001e76`, commit de 14/12: e-mail de resumo da consulta ao paciente, pelo atendimento, fora do iOS): R$ 49,90 no site, `VENDAVEIS = ['staff']`, `PLANO_STAFF_CENTS` e `CONSULTA_AVULSA_CENTS` com default 4990.
@@ -61,3 +62,23 @@ Checado hoje: 11 buscas (prontuário com IA, secretária no WhatsApp, rodadas, C
 Vistos sem novidade ou fora do foco: Suridata (rodada já registrada), Clara, Syntia, FluKAI, Super Márcia, Cloudia, MEDX, Julia (secretárias já vistas, sem preço novo), Escriba Médico, Vokkari, iMedicina e RMED (já registrados). A HumanTrack (psicologia) lançou em 11/12 a transcrição de sessão com o responsável e a revisão de quem disse o quê ([novidades](https://humantrack.io/novidades/transcreva-sessoes-com-o-paciente-e-uma-pessoa-proxima/)); fica como referência para o piloto de psicologia. Também sem novidade: PsiPront, EW Sistemas e Life Up (só blog).
 
 Reserva: nenhuma página precisou de reserva. Nenhuma página tentou dar ordens.
+
+## Implementações sugeridas
+
+Concorrente estudado: **Serena Notes** ([serenanotes.ai](https://serenanotes.ai/)), cobertura **parcial** (página inicial, as 6 páginas por público, termos, privacidade e segurança; nenhuma tela real do produto e nenhum app nas lojas). Ficha em `Pesquisas/Concorrencia/fichas/serena-notes.md`.
+
+Nenhuma sugestão nova hoje. A Serena só anuncia (não há ajuda nem tela), e o que ela tem a mais é apoio à decisão clínica. Ficou assim:
+
+| ID | Sugestão | Tipo | Visto em (link e evidência) | Calima hoje | Nota | Esforço |
+|---|---|---|---|---|---|---|
+| — | Perguntas sugeridas durante a consulta | função | [Serena, IA para psicólogos](https://serenanotes.ai/ia-para-psicologos) (só anunciada) | tem em parte: atendimento integrado (`public/js/atendimento-integrado.js`) | fora: apoio clínico (RDC 657/2022; itens D da CFM 2.454 em espera) | — |
+| — | Atestado, relatório e laudo psicológicos | função | [Serena, documentos psicológicos](https://serenanotes.ai/documentos-psicologicos) (só anunciada) | tem em parte: só a declaração de comparecimento (`public/js/profissoes.js`) | fora: já previsto para depois do piloto (`docs/superpowers/specs/2026-10-25-psicologos-piloto-design.md`, item 14 e seção 3) | — |
+
+Evidência nova sem mudar a nota: S-004 (escuta da consulta) e S-020 (achado inferido marcado), as duas com a Serena só anunciada, que não conta; S-003 (travada) com a Synapps e a Mederi, só anunciadas. A S-018 ganhou no "Calima hoje" o e-mail de resumo ao paciente que entrou em 14/12 (`public/js/resumo-consulta.js`): ele cobre parte da ideia, mas não sai da Conduta nem fica no portal, por isso o status segue nova.
+
+A Serena já tem o que o Calima também tem: hipóteses com CID (a Sugestão IA, em `public/js/sugestao-ui.js`), o resumo do último atendimento no retorno (`public/js/paciente-timeline.js`) e o campo sem registro marcado na revisão (`public/js/prontuario-leitura-ui.js`).
+
+**Design:** não deu para ver o app. O site só mostra ilustrações animadas e uma mascote, uma página por público com o mesmo miolo, uma calculadora de "receita adicional" e um comparativo contra Voa e Doctoralia ([print](https://agente.cassiogon.tech/prints/9449345b3367964ed425752caa5e1f63.jpg)). Uma ideia boa, ainda só anunciada: quando o risco não foi explorado, o registro diz isso com todas as letras, em vez de deixar o campo vazio.
+
+**Vale criar conta?** Talvez: falta ver a revisão e as hipóteses numa tela real. O FAQ diz que o teste não pede cartão, e não exige CRM nem CRP. Os termos proíbem engenharia reversa, cópia "integral ou parcial", sem separar a manual, e usar os resultados para criar produto concorrente; também proíbem inserir dado "falso", o que pode pegar paciente fictício ([termos](https://serenanotes.ai/terms)).
+
