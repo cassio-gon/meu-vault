@@ -13,7 +13,7 @@ aviso: brief
 - **A Abridge juntou o ditado tradicional, a nota por escuta e o assistente clínico num app de computador.** Isso confirma que o ditado continua valendo ao lado da escuta.
 - **A Anvisa tirou da agenda de 2027 a "regulação da inovação em dispositivos médicos"**; o sandbox regulatório continua. Não deve sair regra nova para software de apoio à decisão em 2027.
 - Fora isso, sem mudança de preço nos alvos de sempre (não houve varredura completa).
-- Parte B: em andamento.
+- **Estudo do dia: NM Health** (cobertura parcial: só páginas de venda e termos, nenhuma tela do app). Melhor sugestão nova: **S-027, uma nota curta no retorno** ("cobrar resultado de TSH"), com nota 5.
 
 > Comparado com o relatório de **2026-12-15**. **Varredura completa:** não (quarta-feira; a última foi em 14/12).
 > Calima conferido no repo (`origin/main` `d001e76`, igual a ontem): R$ 49,90 no site, `VENDAVEIS = ['staff']`, `PLANO_STAFF_CENTS` e `CONSULTA_AVULSA_CENTS` com default 4990.
@@ -57,3 +57,19 @@ Checado hoje: 12 buscas (prontuário com IA, secretária no WhatsApp, rodadas, C
 Vistos sem novidade ou já registrados: Suridata, Clinia, Cloudia, Super Márcia, Syntia, Medicina em Foco, MedGemma 2, Pronova Tech, Villo, ClinicSuite, RMED e Linkadoc. O Genius Clinic (geniusclinics.com.br, prontuário, agenda e WhatsApp com IA para várias profissões) apareceu pela primeira vez, mas a página não abriu nas fontes próprias; fica para amanhã.
 
 Reserva: nenhuma página precisou de reserva. Nenhuma página tentou dar ordens.
+
+## Implementações sugeridas
+
+Concorrente estudado: **NM Health Intelligence** ([nmhealth.com.br](https://www.nmhealth.com.br/)), cobertura **parcial**. Li a página inicial, os módulos, o checkout, os termos de uso, o termo do SOAP por Voz e a privacidade. O app pede login, não está nas lojas, e os vídeos do YouTube pedem login. Ficha em `Pesquisas/Concorrencia/fichas/nm-health.md`.
+
+| ID | Sugestão | Tipo | Visto em (link e evidência) | Calima hoje | Nota | Esforço |
+|---|---|---|---|---|---|---|
+| S-027 | Motivo no retorno: uma nota curta, cifrada, junto da data do retorno ("cobrar resultado de TSH"). O lembrete do dia continua sem conteúdo e a nota aparece decifrada na ficha | função | [NM Health, Meu Assistente Pessoal](https://www.nmhealth.com.br/) (só anunciada) | tem em parte: o retorno guarda só o prazo e avisa no dia (`public/js/paciente-retorno.js`, `server/lib/lembretes-agenda.js`) | 5 (2+0+3) | Pequeno a Médio; não depende da Apple |
+
+Evidência nova sem mudar a nota: a S-004 (escutar a consulta presencial) ganhou o SOAP por Voz do NM Health, que é só anunciado e não conta.
+
+Ficou fora: o assistente Miyoshi, os protocolos, os rastreamentos, os encaminhamentos com critério, os diagnósticos de enfermagem e a bula com substituição. Tudo isso é apoio à decisão clínica, o mesmo motivo da retirada da Sugestão IA. O formatador de exames colados, as calculadoras (TFG e idade gestacional), o protocolo pessoal e as fichas de notificação também ficaram fora: são só anunciados e pouco acrescentam ao que o Calima já tem (a caixa aceita texto colado e há escores no navegador).
+
+**Design:** não deu para ver o app. O site tem uma abertura animada em tela cheia e uma lista de mais de 13 módulos com limites por plano, e a voz é cobrada à parte, acima do preço do plano ([print](https://agente.cassiogon.tech/prints/1ea6bffca9929bad384513739e6e32b5.jpg)). Vale como referência, ainda só anunciada, o ambiente separado por profissão desde o cadastro.
+
+**Vale criar conta?** Não. A voz é paga à parte, então a conta grátis não mostraria a revisão. O teste não pede cartão, pede CPF e COREN ou CRM, e os termos só proíbem copiar e revender o conteúdo ([termos, item 7](https://www.nmhealth.com.br/termos.html)).
