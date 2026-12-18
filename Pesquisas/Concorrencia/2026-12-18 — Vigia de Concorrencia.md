@@ -12,7 +12,7 @@ aviso: brief
 - **Marco Legal da IA (PL 2.338/2023):** a Câmara aprovou a urgência em 16/12, e a votação ficou para segunda-feira, 21/12. O relator troca o comando da política de IA, que sairia da ANPD e iria para um conselho interministerial (com o Ministério da Saúde), e muda a multa para até 2% do faturamento global.
 - **Prontus.ai, entrante novo (SP):** prontuário pessoal grátis para o paciente e "pré-anamnese com IA" para o médico, por R$ 200/mês (ou R$ 166,66 no anual), com 30 dias grátis sem cartão e app nas duas lojas. Não é escriba: a IA organiza o que o paciente juntou antes da consulta.
 - Nenhum preço dos alvos mudou (não houve varredura completa).
-- Parte B em andamento.
+- **Estudo do dia: UTecnologia Saúde** (cobertura parcial: só páginas de venda, nenhuma tela). Gestão clínica para várias profissões, a partir de R$ 179/mês, com a escuta da consulta e a teleconsulta como adicionais pagos à parte. Melhor sugestão nova: **S-028 (nota 5)**, cancelar com motivo em vez de apagar o documento emitido.
 
 > Comparado com o relatório de **2026-12-17**. **Varredura completa:** não (sexta-feira; a última foi em 14/12).
 > Calima conferido no repo (`origin/main` `d001e76`, sem commit novo desde 14/12): `VENDAVEIS = ['staff']`, `PLANO_STAFF_CENTS` e `CONSULTA_AVULSA_CENTS` com default 4990.
@@ -50,4 +50,22 @@ Checado hoje: 10 buscas (prontuário com IA, secretária no WhatsApp, CFM, novid
 
 Vistos sem novidade ou já registrados: Voa (plugin no Codex e agenda Charcot), Life Up, Cloudia, Clinia, Super Márcia, Chiko, GestãoDS, CLINICAPRO, DocsPSI, Sinthoma, Corpora, Dr. Assistente, Santé, RMED, UTecnologia, Teledoc, THM, Olá Doutor e WhatsMED. Fora do escopo: a IA que resume prontuários no INRAD (hospitalar) e a revisão de prescrição nos hospitais universitários.
 
-Reserva: nenhuma página na Parte A (o print do Prontus.ai esgotou o tempo e ficou sem imagem). Nenhuma página tentou dar ordens.
+Reserva: nenhuma página, nem na Parte A nem na Parte B (o print do Prontus.ai esgotou o tempo e ficou sem imagem). Nenhuma página tentou dar ordens.
+
+## Implementações sugeridas
+
+Concorrente estudado: **UTecnologia Saúde** ([utecnologia.com.br](https://utecnologia.com.br/)), cobertura **parcial**. Li 10 páginas de venda (início, prontuário com IA, telemedicina, chatbot, receituário, ficha, prontuário, assinar, sobre e mapa corporal) e o mapa do site. Não há central de ajuda pública nem app nas lojas, e os termos de uso não foram achados. Ficha em `Pesquisas/Concorrencia/fichas/utecnologia.md`.
+
+| ID | Sugestão | Tipo | Visto em (link e evidência) | Calima hoje | Nota | Esforço |
+|---|---|---|---|---|---|---|
+| S-028 | Cancelar com motivo, em vez de apagar, a receita, o atestado, o pedido de exames ou o encaminhamento: a linha fica riscada no histórico, com a data e o motivo cifrado | função | [UTecnologia, receituário](https://utecnologia.com.br/receituario-de-controle-especial) (só anunciada: documento emitido não se edita, cancela com motivo) | não tem: a lixeira apaga de vez (`public/js/documentos-ui.js`, `DELETE` em `server/routes/receitas.js` e `server/routes/documentos-medicos.js`) | 5 (2+0+3) | Pequeno a Médio |
+
+Nenhuma nota mudou. Evidências novas, todas só anunciadas (não contam para a nota): S-004 (escuta no consultório), S-010 (áudio reenviado quando a internet cai), S-015 (alergias em destaque), S-019 (aviso de gravação para o paciente), S-023 (lista de espera) e S-026 (exportar o prontuário de um paciente, com registro de quem exportou).
+
+Ficaram fora: as "hipóteses para o profissional considerar" no resumo da clínica médica e a "leitura de laudo por IA" (apoio ao diagnóstico, o mesmo motivo da retirada da Sugestão IA; S-003 travada), o check-in com tempo de espera e os relatórios de gestão (cara de ERP), o mapa corporal (fisioterapia e estética ainda não têm conta) e a importação de planilha (pouco valor para o plantonista).
+
+**Design:** não deu para ver o app, só desenhos de venda. O ponto forte é a escrita: toda página tem um bloco "o que não faz", com limites concretos, no tom que o `PRODUCT.md` pede. Os pontos fracos são o hero padrão de SaaS, com foto de banco, e um checkout com jargão interno ("tenant", "owner") que diz 7 dias de teste enquanto o site promete 30.
+
+**Vale criar conta?** Não. As páginas descrevem as funções e os limites com detalhe, e o que falta (o preço dos adicionais) não se descobre testando.
+
+**Pressão de preço (complemento):** a escuta com IA e a teleconsulta são adicionais por cima dos R$ 179/mês, com preço só pelo WhatsApp. O Calima inclui as duas nos R$ 49,90.
