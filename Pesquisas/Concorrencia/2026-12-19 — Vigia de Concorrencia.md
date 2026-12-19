@@ -12,7 +12,7 @@ aviso: brief
 - **Solara Health, escriba novo para médico:** escuta a consulta, usa o celular como microfone (pareado por QR, sem app) e gera anamnese, evolução e documentos. Custa R$ 249/mês (R$ 233 no anual), com 7 dias grátis sem cartão. Tem um "copilot" que sugere diagnósticos diferenciais.
 - **Consultório Live cobra a transcrição por minuto:** R$ 0,03 por minuto de áudio (R$ 1,80 por hora), por cima do plano a partir de R$ 73/mês (anual).
 - Marco Legal da IA: a votação na Câmara segue marcada para segunda, 21/12. Nenhum preço dos alvos mudou (não houve varredura completa).
-- Parte B (estudo do Prontus.ai) entra na segunda etapa.
+- **Estudo do dia: Prontus.ai** (cobertura parcial: as telas não abriram). Prontuário pessoal do paciente, com painel pago de R$ 200/mês para o médico. Não é escriba. Melhor sugestão nova: **S-029 (nota 5)**, o paciente envia exames pelo portal antes da consulta, cifrados para o médico e sem leitura por IA.
 
 > Comparado com o relatório de **2026-12-18**. **Varredura completa:** não (sábado; a última foi em 14/12, há 5 dias).
 > Calima conferido no repo (`origin/main` `9e33c60`): `VENDAVEIS = ['staff']`, `PLANO_STAFF_CENTS` e `CONSULTA_AVULSA_CENTS` com default 4990, teste com 10 por dia. Desde o último relatório entrou a disponibilidade do médico editável no app, lida pelo portal e pela secretária (#11, 18/12).
@@ -51,4 +51,19 @@ Checado hoje: 13 buscas (prontuário com IA, secretária no WhatsApp, PL de IA, 
 
 Vistos sem novidade ou já registrados: Voa (plugin no Codex), Aria, Clinia, Cloudia, Sinthoma, Klinity, ByDoctor, RMED, Suridata, MedGemma 2 e o e-SUS APS. Fora do escopo ou sem relação: Support Health (ERP de clínica de medicina integrativa; diz ter transcrição que sugere hipótese e prescrição, preço só por demonstração), Wublo e Sendora (automação genérica de WhatsApp) e a plataforma de receitas ilustradas do SUS.
 
-Reserva: nenhuma página. Nenhuma página tentou dar ordens.
+Reserva: nenhuma página na Parte A. Na Parte B, 2 prints vieram do Firecrawl porque o agente web falhou neles; nenhuma página de texto precisou de reserva. Nenhuma página tentou dar ordens.
+
+## Implementações sugeridas
+
+Concorrente estudado: **Prontus.ai** ([prontus.ai](https://prontus.ai/)), cobertura **parcial**. Li o site inteiro (7 páginas no sitemap), os termos, as duas políticas de privacidade (a do site e a ligada nas lojas) e as páginas da App Store e do Google Play. As imagens das telas não abriram. Ficha em `Pesquisas/Concorrencia/fichas/prontus-ai.md`.
+
+| ID | Sugestão | Tipo | Visto em (link e evidência) | Calima hoje | Nota | Esforço |
+|---|---|---|---|---|---|---|
+| S-029 | O paciente envia exame (PDF ou foto) pelo portal antes da consulta, cifrado para o médico e marcado na ficha como "enviado pelo paciente"; nenhuma IA lê, resume ou compara | função | [Prontus.ai, Google Play](https://play.google.com/store/apps/details?id=com.fraktal.prontus) e [notas da versão 1.1.9](https://apps.apple.com/br/app/prontus/id6760715818) (documentada) | tem em parte: foto só com a teleconsulta em andamento (`server/routes/portal-fotos.js`, `public/js/portal/portal-foto.js`) | 5 (2+1+2) | Médio |
+| S-002 | Dependentes no portal do paciente (mudou a nota) | função | [iazzo, notas da versão 2.0.1](https://apps.apple.com/br/app/iazzo/id6760678662) e agora [Prontus.ai, notas das versões 1.2.1 e 1.2.2](https://apps.apple.com/br/app/prontus/id6760715818) (as duas documentadas) | não tem: uma conta por pessoa (`public/js/portal/portal-auth.js`) | 6 (2+2+2), antes 5 | Grande |
+
+Evidências novas sem mudar a nota: S-001, a pré-anamnese (só anunciada), e S-003 (travada), a comparação de exames com "alertas" por IA (só anunciada). Ficaram fora: o prontuário mantido pelo paciente, o chat e o áudio do paciente e o resumo por QR, porque mudam o público do Calima; o painel de estatísticas, porque é cara de SaaS; e a confirmação por WhatsApp, porque usaria modelo pago da Meta.
+
+**Design:** não deu para ver o produto. As telas oficiais existem, mas não abriram nesta sessão. O site é limpo, mas tem contadores zerados sem JavaScript. A política de privacidade ligada nas lojas (Supabase nos EUA, documentos enviados ao Google Gemini) contradiz o "não compartilhado com terceiros" declarado no Google Play.
+
+**Vale criar conta?** Não. O material público já mostra que não é escriba e que o foco é o paciente. O que falta são as telas, e elas não mudam o encaixe.
