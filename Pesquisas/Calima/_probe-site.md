@@ -6,7 +6,7 @@ tags: [calima, probe, uptime]
 source: mac-launchagent
 ---
 
-# Probe de `calima.med.br` — 2026-12-19 06:26:07 (America/Sao_Paulo)
+# Probe de `calima.med.br` — 2026-12-19 12:26:12 (America/Sao_Paulo)
 
 > Medido do Mac do Cássio, não da nuvem. O ambiente das Routines tem egress bloqueado
 > para este host. Se o timestamp acima estiver velho, o Mac estava desligado — diga isso
@@ -16,10 +16,10 @@ source: mac-launchagent
 
 | Path | HTTP | Tempo total | TTFB | Bytes | Content-Type |
 |---|---|---|---|---|---|
-| `/` | 200 | 0.150522s | 0.106888s | 57907 B | text/html; charset=UTF-8 |
-| `/manifest.json` | 200 | 0.109046s | 0.108682s | 1032 B | application/json; charset=UTF-8 |
-| `/sw.js` | 200 | 0.119974s | 0.104289s | 14291 B | application/javascript; charset=UTF-8 |
-| `/js/app.js` | 200 | 0.164152s | 0.092694s | 102341 B | application/javascript; charset=UTF-8 |
+| `/` | 200 | 0.265614s | 0.209838s | 57907 B | text/html; charset=UTF-8 |
+| `/manifest.json` | 200 | 0.112389s | 0.112104s | 1032 B | application/json; charset=UTF-8 |
+| `/sw.js` | 200 | 0.129965s | 0.108765s | 14291 B | application/javascript; charset=UTF-8 |
+| `/js/app.js` | 200 | 0.268162s | 0.194584s | 102341 B | application/javascript; charset=UTF-8 |
 
 ## Compressão (`/css/style.css` com `Accept-Encoding: gzip, br`)
 
@@ -43,9 +43,9 @@ cache-control: public, max-age=0
 content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' wss://calima.med.br https://api.github.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
 content-type: text/html; charset=UTF-8
 cross-origin-opener-policy: same-origin
-date: Sat, 19 Dec 2026 09:26:07 GMT
-etag: W/"e233-1a28a17a0b0"
-last-modified: Fri, 18 Dec 2026 16:58:54 GMT
+date: Sat, 19 Dec 2026 15:26:11 GMT
+etag: W/"e233-1a28e72fbf0"
+last-modified: Sat, 19 Dec 2026 13:17:10 GMT
 referrer-policy: no-referrer
 strict-transport-security: max-age=15552000
 vary: Cookie
