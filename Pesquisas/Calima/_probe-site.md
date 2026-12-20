@@ -6,7 +6,7 @@ tags: [calima, probe, uptime]
 source: mac-launchagent
 ---
 
-# Probe de `calima.med.br` — 2026-12-20 06:26:21 (America/Sao_Paulo)
+# Probe de `calima.med.br` — 2026-12-20 15:08:42 (America/Sao_Paulo)
 
 > Medido do Mac do Cássio, não da nuvem. O ambiente das Routines tem egress bloqueado
 > para este host. Se o timestamp acima estiver velho, o Mac estava desligado — diga isso
@@ -16,25 +16,41 @@ source: mac-launchagent
 
 | Path | HTTP | Tempo total | TTFB | Bytes | Content-Type |
 |---|---|---|---|---|---|
-| `/` | ERRO | - | - | - |
-| `/manifest.json` | ERRO | - | - | - |
-| `/sw.js` | ERRO | - | - | - |
-| `/js/app.js` | ERRO | - | - | - |
+| `/` | 200 | 0.561432s | 0.530796s | 57907 B | text/html; charset=UTF-8 |
+| `/manifest.json` | 200 | 0.218327s | 0.217840s | 1032 B | application/json; charset=UTF-8 |
+| `/sw.js` | 200 | 0.107173s | 0.087504s | 14291 B | application/javascript; charset=UTF-8 |
+| `/js/app.js` | 200 | 0.214325s | 0.168437s | 102341 B | application/javascript; charset=UTF-8 |
 
 ## Compressão (`/css/style.css` com `Accept-Encoding: gzip, br`)
 
 ```
-(nenhum — servidor respondeu sem content-encoding mesmo com Accept-Encoding: gzip, br)
+content-encoding: gzip
 ```
 
 ## Certificado TLS
 
 ```
-(não foi possível ler o certificado)
+notAfter=Feb 21 19:40:10 2027 GMT issuer= /C=US/O=Let's Encrypt/CN=YR2 
 ```
 
 ## Headers de resposta de `/`
 
 ```http
-curl: (6) Could not resolve host: calima.med.br
+HTTP/2 200 
+accept-ranges: bytes
+alt-svc: h3=":443"; ma=2592000
+cache-control: public, max-age=0
+content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' wss://calima.med.br https://api.github.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
+content-type: text/html; charset=UTF-8
+cross-origin-opener-policy: same-origin
+date: Sun, 20 Dec 2026 18:08:26 GMT
+etag: W/"e233-1a28e72fbf0"
+last-modified: Sat, 19 Dec 2026 13:17:10 GMT
+referrer-policy: no-referrer
+strict-transport-security: max-age=15552000
+vary: Cookie
+x-content-type-options: nosniff
+x-frame-options: DENY
+content-length: 57907
+
 ```
