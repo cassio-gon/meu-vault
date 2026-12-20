@@ -12,7 +12,7 @@ aviso: brief
 - **Escriba para psicólogo já custa menos que o Calima:** o FlowPsi cobra R$ 49,90/mês (R$ 39,90 no anual), com 40 h de transcrição por mês, e faz o 1º mês por R$ 4,99 até 26/12. O MindFlow cobra R$ 49,90 por 20 h de sessão gravada.
 - **Teli, teleconsulta 24 h direto ao paciente:** chat com médico a R$ 39,97, áudio a R$ 69,97 e vídeo a R$ 99,97. Uma IA faz a triagem por chat antes de o médico entrar, e o atendimento também roda inteiro no WhatsApp.
 - Marco Legal da IA: a votação continua marcada para amanhã, segunda 21/12. Nenhum preço dos alvos mudou (hoje não houve varredura completa).
-- Parte B: em andamento.
+- **Estudo do dia: Solara Health** (cobertura parcial: só a página de venda, sem app real e sem termos publicados). Nenhuma sugestão nova forte: as duas novas têm nota 3 (gráfico de sinais vitais na ficha e celular como microfone do computador). A Solara entrou como evidência em S-004, S-010, S-020 e S-006.
 
 > Comparado com o relatório de **2026-12-19**. **Varredura completa:** não (domingo; a última foi em 14/12, há 6 dias).
 > Calima conferido no repo (`origin/main` `70d2781`): `VENDAVEIS = ['staff']`, `PLANO_STAFF_CENTS` e `CONSULTA_AVULSA_CENTS` com padrão 4990. Desde o último relatório entraram o e-mail de resumo ao paciente (#13) e um conserto no detalhe do atendimento (#14).
@@ -54,3 +54,18 @@ Checado hoje: 7 buscas (prontuário com IA, escriba, secretária no WhatsApp, PL
 Vistos sem novidade ou já registrados: Cloudia, Syntia, Clara, The SecretárIA, Secretária IA (usesecretariaia), OneTik Med, Medora, ByDoctor, Voa, iClinic, PsicoManager (resumo da sessão), HumanTrack, Plenne, Psipront, Santé Sistemas, Ouro Verde, Conexa, MedGemma 2, e-SUS APS 6.0 e o piloto de IA no Ceará. Sem conferir: Corpora e Sintropia (psicologia) e TelemedSim (psiquiatria e psicologia online), que ficam para a varredura de segunda.
 
 Reserva: nenhuma página precisou do Firecrawl. Uma busca no Google pedida ao agente web caiu em CAPTCHA e foi abandonada. Nenhuma página tentou dar ordens.
+
+## Implementações sugeridas
+
+Concorrente estudado: **Solara Health** ([solara.doctor](https://solara.doctor/)), cobertura **parcial**. Li a página inicial inteira, o cadastro e 2 dos 538 artigos de `/recursos`, e tirei 2 prints novos. Não há central de ajuda nem app nas lojas, e os links de termos e privacidade apontam para "#". Ficha em `Pesquisas/Concorrencia/fichas/solara-health.md`.
+
+| ID | Sugestão | Tipo | Visto em (link e evidência) | Calima hoje | Nota | Esforço |
+|---|---|---|---|---|---|---|
+| S-030 | Evolução dos sinais vitais na ficha: uma linha por vital com os valores dos atendimentos anteriores, lida no aparelho, sem interpretação | função | [Solara Health, funcionalidades](https://solara.doctor/#funcionalidades) (só anunciada) | tem em parte: a ficha lista os atendimentos (`public/js/paciente-ficha.js`) e os vitais são campos do template (`public/js/template.js`), mas não há gráfico | 3 (1+0+2) | Médio |
+| S-031 | Celular como microfone do computador, pareado por QR e código curto; o texto aparece no computador | função | [Solara Health, página inicial](https://solara.doctor/) (só anunciada) | não tem: o ditado usa o microfone do aparelho onde o app está aberto (`public/js/recorder.js`), e não há pareamento em `public/` nem em `server/` | 3 (1+0+2) | Grande |
+
+Evidências novas sem mudar a nota (a Solara só anuncia, então não conta para o mercado): S-004 (escuta da consulta com termo de consentimento no celular do paciente), S-010 (gravação offline), S-020 (rastreabilidade de cada frase) e S-006, que segue sem nota (interações). Ficaram fora: o Copilot com diagnóstico diferencial (é a Sugestão IA que o Calima tirou em 30/09, por causa da Apple e da Anvisa), a posologia sugerida pela IA e o "aprende o seu estilo" (os dois contrariam o invariante 1, de que a IA não inventa dado clínico), o painel de indicadores (cara de SaaS, anti-referência do `PRODUCT.md`) e os lembretes por WhatsApp (modelo pago da Meta). O atestado sem CID sem autorização o Calima já tem (`public/js/atestado-texto.js`).
+
+**Design:** não deu para ver o produto. Todas as "telas" do site são demonstrações animadas, e o fluxo anunciado pede escolher o tipo de documento antes de gravar, um passo a mais que no Calima. O que funciona bem é o cadastro: a primeira tela pergunta "Você é...?" com três cartões grandes (médico, psicólogo, nutricionista) ([print](https://agente.cassiogon.tech/prints/0ba3ce6729f50aa2d52ec62f982c923c.jpg)). Pesam contra a credibilidade: "Agenda disponível em maio" ainda no ar, receita e atestado marcados como "Em breve" ao mesmo tempo que o FAQ diz que existem, e logos e selos sem nenhuma fonte.
+
+**Vale criar conta?** Talvez. Seria a primeira chance de ver por dentro um escriba de consulta para médico (S-004, nota 9). O teste não pede cartão. Pede CRM, "validado na primeira consulta". Não deu para ler os termos: os links de termos e privacidade não levam a página nenhuma.
