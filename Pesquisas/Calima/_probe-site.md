@@ -1,12 +1,12 @@
 ---
 title: Calima — probe do site (medido do Mac)
-date: 2026-12-19
+date: 2026-12-20
 area: Calima
 tags: [calima, probe, uptime]
 source: mac-launchagent
 ---
 
-# Probe de `calima.med.br` — 2026-12-19 18:26:16 (America/Sao_Paulo)
+# Probe de `calima.med.br` — 2026-12-20 00:26:20 (America/Sao_Paulo)
 
 > Medido do Mac do Cássio, não da nuvem. O ambiente das Routines tem egress bloqueado
 > para este host. Se o timestamp acima estiver velho, o Mac estava desligado — diga isso
@@ -16,41 +16,25 @@ source: mac-launchagent
 
 | Path | HTTP | Tempo total | TTFB | Bytes | Content-Type |
 |---|---|---|---|---|---|
-| `/` | 200 | 0.181242s | 0.142596s | 57907 B | text/html; charset=UTF-8 |
-| `/manifest.json` | 200 | 0.138125s | 0.137906s | 1032 B | application/json; charset=UTF-8 |
-| `/sw.js` | 200 | 0.093755s | 0.079798s | 14291 B | application/javascript; charset=UTF-8 |
-| `/js/app.js` | 200 | 0.297891s | 0.172658s | 102341 B | application/javascript; charset=UTF-8 |
+| `/` | ERRO | - | - | - |
+| `/manifest.json` | ERRO | - | - | - |
+| `/sw.js` | ERRO | - | - | - |
+| `/js/app.js` | ERRO | - | - | - |
 
 ## Compressão (`/css/style.css` com `Accept-Encoding: gzip, br`)
 
 ```
-content-encoding: gzip
+(nenhum — servidor respondeu sem content-encoding mesmo com Accept-Encoding: gzip, br)
 ```
 
 ## Certificado TLS
 
 ```
-notAfter=Feb 21 19:40:10 2027 GMT issuer= /C=US/O=Let's Encrypt/CN=YR2 
+(não foi possível ler o certificado)
 ```
 
 ## Headers de resposta de `/`
 
 ```http
-HTTP/2 200 
-accept-ranges: bytes
-alt-svc: h3=":443"; ma=2592000
-cache-control: public, max-age=0
-content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' wss://calima.med.br https://api.github.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
-content-type: text/html; charset=UTF-8
-cross-origin-opener-policy: same-origin
-date: Sat, 19 Dec 2026 21:26:16 GMT
-etag: W/"e233-1a28e72fbf0"
-last-modified: Sat, 19 Dec 2026 13:17:10 GMT
-referrer-policy: no-referrer
-strict-transport-security: max-age=15552000
-vary: Cookie
-x-content-type-options: nosniff
-x-frame-options: DENY
-content-length: 57907
-
+curl: (6) Could not resolve host: calima.med.br
 ```
