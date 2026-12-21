@@ -13,7 +13,7 @@ aviso: brief
 - **Secretária no WhatsApp ficou mais barata:** o módulo da Gestek caiu de R$ 99,90 para R$ 39,90/mês (300 conversas). Baixa a âncora do add-on "Secretária por médico".
 - **nProntu, prontuário multiprofissional com IA (16 profissões):** R$ 79/mês com 15 transcrições; no Pro (R$ 179), uma recepcionista de IA atende no WhatsApp.
 - **Psicologia de graça:** o Theravus criou um plano grátis e sem prazo, com IA por cota. A enfermagem de consultório é hoje a profissão menos servida por escriba em pt-BR. A fisioterapia já tem pelo menos 4 produtos dedicados, o que corrige a recomendação de 14/12.
-- Marco Legal da IA: votação na Câmara marcada para hoje (21/12). No substitutivo, diagnóstico de saúde entra como alto risco.
+- Marco Legal da IA: votação hoje (21/12), com diagnóstico de saúde no alto risco. **Estudo do dia: nProntu** (parcial, só página de venda). Uma sugestão nova: S-032, importar pacientes de planilha, nota 5. Os termos proíbem conta para análise competitiva.
 
 > Comparado com o relatório de **2026-12-20**. **Varredura completa:** sim (segunda-feira; a anterior foi em 14/12).
 > Calima conferido no repo (`origin/main` `70d2781`): `VENDAVEIS = ['staff']`, `PLANO_STAFF_CENTS` e `CONSULTA_AVULSA_CENTS` com padrão 4990, teste com 10 por dia. Nada mudou no código desde ontem.
@@ -99,3 +99,18 @@ Checado hoje: 12 buscas (prontuário com IA, PL da IA, secretária no WhatsApp, 
 Vistos sem novidade ou já registrados: Telepatia (reportagem nova do Estadão e do AI Brasil, sem fato novo além da rodada já registrada; a IA dela sugere diagnóstico), MedGemma 2, Rabi, HiDoctor, Santé, SmartDoctor, Dr. Assistente, Life Up, ByDoctor (página de transcrição), Cloudia, Syntia, MEDX, usesecretariaia, OneTik Med (agora com páginas "só a secretária" por especialidade, preço igual), ClickSaúde, Consultar Médico, Dr. Central e Doutor Chamada. Novos sem preço ou fora do foco: Cianci (secretária, desde R$ 247 com implantação), secretariavirtual.ai (R$ 499,99), Agência do Médico + Clinic In Flow, Nutri.ai, Cibus, Dietitian, Argos Dental, Doutor Script, vitanote.ai e SPIRITT.
 
 Reserva: 3 páginas precisaram do Firecrawl (Einstein Conecta, que falhou também lá, Pronto Doutor e Nabla, em 404). A cota de nuvem do agente web acabou durante a varredura, e os buscadores Brave e Google dele ficaram suspensos por excesso de pedidos no fim. Nenhuma página tentou dar ordens.
+
+## Implementações sugeridas
+
+Concorrente estudado: **nProntu** ([nprontu.com.br](https://nprontu.com.br/)), cobertura **parcial**. Li página inicial, planos, médico, sobre, termos de uso e LGPD, e tirei 3 prints. Não há central de ajuda, changelog nem app nas lojas, e não vi nenhuma tela real do produto. Ficha em `Pesquisas/Concorrencia/fichas/nprontu.md`.
+
+| ID | Sugestão | Tipo | Visto em (link e evidência) | Calima hoje | Nota | Esforço |
+|---|---|---|---|---|---|---|
+| S-032 | Importar pacientes de uma planilha (CSV do sistema anterior), lida e cifrada no aparelho com a DEK, com conferência das colunas e prévia antes de salvar; o histórico clínico não vem | função | [iClinic, documentação de importação](https://docs.iclinic.com.br/patients.html) (documentada); [nProntu](https://nprontu.com.br/) (só anunciada) | não tem: a ficha só nasce no cadastro manual (`public/js/pacientes-ui.js`), e a planilha só sai (`public/js/admin-pacientes.js`, `public/js/pacientes-export.js`) | 5 (1+1+3) | Pequeno a Médio; não depende da Apple |
+
+Evidência nova sem mudar a nota (o nProntu só anuncia, então não conta para o mercado): S-004 (transcrição com consentimento revogável), S-001 (pré-consulta por link), S-016 (PHQ-9, GAD-7 e mais 29 triagens), S-030 (vitais e exames em gráfico) e S-006, que segue a confirmar (interações e alergia na receita). Ficaram fora: os agentes "consultor clínico" e "plano terapêutico" e a Guarda de Contradições (apoio à decisão, a mesma razão da retirada da "Sugestão IA" em 30/09; o `PRODUCT.md` também rejeita chatbot), a leitura de laudo por IA (família da S-003, travada), as medidas por foto (fora do público e perto da Anvisa), Memed, NFS-e e Receita Saúde (o Calima já tem receita própria; financeiro de consultório tem cara de ERP) e as tarefas de casa do paciente (só fariam sentido no piloto de psicologia).
+
+**Design:** não deu para ver o app: o site só tem fotos de banco e uma lista estática da "nota da consulta". A página de venda é bem organizada por profissão, e o celular abre com dois botões grandes e "14 dias grátis, sem cartão" ([print](https://agente.cassiogon.tech/prints/028efc339b0bec682192387f302d0851.jpg)). Pesam contra a equipe de 8 agentes com nome e rosto, que é o chatbot que o `PRODUCT.md` rejeita, as cotas em quase tudo e um "−55%" sobre um preço cheio que não aparece em lugar nenhum.
+
+**Vale criar conta?** Não. Os termos, atualizados hoje, proíbem usar a conta para análise competitiva ("mapear telas, funcionalidades, fluxos ou rotas… para reproduzi-los ou compará-los"), além de scraping e engenharia reversa ([termos, 3.3](https://nprontu.com.br/termos-uso)). O teste não pede cartão, mas exige registro ativo no conselho.
+
