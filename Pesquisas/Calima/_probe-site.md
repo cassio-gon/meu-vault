@@ -6,7 +6,7 @@ tags: [calima, probe, uptime]
 source: mac-launchagent
 ---
 
-# Probe de `calima.med.br` — 2026-12-22 14:18:33 (America/Sao_Paulo)
+# Probe de `calima.med.br` — 2026-12-22 20:18:38 (America/Sao_Paulo)
 
 > Medido do Mac do Cássio, não da nuvem. O ambiente das Routines tem egress bloqueado
 > para este host. Se o timestamp acima estiver velho, o Mac estava desligado — diga isso
@@ -16,10 +16,10 @@ source: mac-launchagent
 
 | Path | HTTP | Tempo total | TTFB | Bytes | Content-Type |
 |---|---|---|---|---|---|
-| `/` | 200 | 0.181712s | 0.112849s | 57907 B | text/html; charset=UTF-8 |
-| `/manifest.json` | 200 | 0.132622s | 0.132202s | 1032 B | application/json; charset=UTF-8 |
-| `/sw.js` | 200 | 0.169407s | 0.141309s | 14291 B | application/javascript; charset=UTF-8 |
-| `/js/app.js` | 200 | 0.177387s | 0.102939s | 102341 B | application/javascript; charset=UTF-8 |
+| `/` | 200 | 0.110036s | 0.076219s | 57907 B | text/html; charset=UTF-8 |
+| `/manifest.json` | 200 | 0.075388s | 0.075213s | 1032 B | application/json; charset=UTF-8 |
+| `/sw.js` | 200 | 0.159659s | 0.145326s | 14291 B | application/javascript; charset=UTF-8 |
+| `/js/app.js` | 200 | 0.122974s | 0.079957s | 102341 B | application/javascript; charset=UTF-8 |
 
 ## Compressão (`/css/style.css` com `Accept-Encoding: gzip, br`)
 
@@ -43,7 +43,7 @@ cache-control: public, max-age=0
 content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' wss://calima.med.br https://api.github.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
 content-type: text/html; charset=UTF-8
 cross-origin-opener-policy: same-origin
-date: Tue, 22 Dec 2026 17:18:33 GMT
+date: Tue, 22 Dec 2026 23:18:38 GMT
 etag: W/"e233-1a28e72fbf0"
 last-modified: Sat, 19 Dec 2026 13:17:10 GMT
 referrer-policy: no-referrer
