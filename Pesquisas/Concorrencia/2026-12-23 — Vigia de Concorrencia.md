@@ -13,7 +13,7 @@ aviso: brief
 - **topSecretária, nova no vigia:** secretária de IA no WhatsApp com prontuário básico, a R$ 97,34/mês por clínica, sem cartão. Confirma a faixa já recomendada para o add-on.
 - **Meta:** a Cloud API para de enviar mensagens de marketing em 13/10/2027 (contas novas: 13/04/2027). Não afeta a secretária do Calima, que não manda marketing.
 - Fora isso, nada mudou desde 2026-12-22: CFM, Anvisa, ANPD, PL 931/2026, teleconsulta avulsa e escribas sem novidade.
-- **Estudo do dia:** ver `## Implementações sugeridas` (Parte B em andamento).
+- **Estudo do dia: Doctor System** (parcial: site, tutorial, termos e 3 telas reais). A S-015 (alerta de alergia fixo no topo da ficha) sobe para nota 8. Uma sugestão nova: S-034, retirar atendimento com motivo em vez de apagar, nota 5. Não vale criar conta.
 
 > Comparado com o relatório de **2026-12-22**. **Varredura completa:** não (quarta-feira; a última foi em 21/12). Reabri só as páginas de quem saiu no noticiário.
 > Calima conferido no repo (`origin/main` `70d2781`, sem commit novo desde 22/12): `VENDAVEIS = ['staff']`, `PLANO_STAFF_CENTS` e `CONSULTA_AVULSA_CENTS` com padrão 4990.
@@ -29,6 +29,11 @@ aviso: brief
    - **E daí pro Calima:** mais um preço logo abaixo dos R$ 99,90 do add-on, mas por clínica e com cota de confirmações. A faixa de R$ 59,90 a R$ 69,90 por médico, recomendada em 21/12, continua de pé.
 
 ![topSecretária no celular](https://agente.cassiogon.tech/prints/4feb00d072e40cef6ccbcbd3a1ec9edc.jpg)
+
+3. **Sugestão S-015 (nota 8): alerta clínico fixo no topo da ficha do paciente.** O médico escreve ou dita uma nota curta ("alergia a dipirona", "anticoagulado"), guardada cifrada na ficha e mostrada no topo ao abrir a ficha e ao começar ou reavaliar o atendimento. Não há conferência automática com a receita nem IA. Hoje o Doctor System mostrou numa tela real a faixa "Atenção — Alergia a medicamento: Penicilina" acima da anamnese ([Doctor System, prontuário](https://doctoriasystem.com.br/prontuario-eletronico), 23/12/2026). Com ClinistIA, Consultório Fácil e Pulso, são 4 concorrentes com evidência. No Calima, a alergia é campo de cada atendimento e a reavaliação a carrega (`public/js/prontuario-secoes.js`), mas a ficha não guarda alerta. Nota 8 (2+3+3), esforço Pequeno a Médio, sem depender da Apple.
+   - **E daí pro Calima:** é barata, protege o paciente e cabe no fluxo atual. É a melhor relação entre nota e esforço da lista.
+
+![Doctor System, alerta de alergia na ficha](https://agente.cassiogon.tech/prints/3f9d7f254f3311981b953c0877a8f64e.jpg)
 
 ## Regulação
 
@@ -56,3 +61,19 @@ Sem mudança de recomendação. O achado 1 reforça um argumento que o site pode
 Checado hoje: 11 buscas (prontuário com IA, secretária no WhatsApp, rodadas, CFM, escribas globais, teleconsulta avulsa, Meta/WhatsApp, Anvisa/ANPD, outras profissões) e 9 páginas (Gazeta da Semana, Doctor System: início, preços e prontuário, topSecretária, Zenvia, Anvisa, Diag, mais 2 prints). Vistos e já registrados: SoulClinic, GestãoDS, Clinia, Rabi, MedGemma 2, e-SUS APS 6.0, Voa, Corpora, DocsPSI, Psipront, MindFlow, FlowPsi, HumanTrack, THM Saúde, Teledoc, Olá Doutor, Dr. Central, LoopMed e Doutor Chamada. Novos, sem achado: Clouvi e CLIOPsi (prontuário para psicólogos com IA), NodCare e Sinergia Aí (só artigos).
 
 Reserva: nenhuma página precisou dela. Nenhuma página tentou dar ordens.
+
+## Implementações sugeridas
+
+Concorrente estudado: **Doctor System** ([doctoriasystem.com.br](https://doctoriasystem.com.br/)), cobertura **parcial**. Li página inicial, preços, funcionalidades, prontuário, WhatsApp, Doctor IA, receita digital, sistema para médicos, tutorial e termos, e abri 3 telas reais. Não há app nas lojas nem changelog. Ficha em `Pesquisas/Concorrencia/fichas/doctor-system.md`.
+
+| ID | Sugestão | Tipo | Visto em (link e evidência) | Calima hoje | Nota | Esforço |
+|---|---|---|---|---|---|---|
+| S-015 | Alerta clínico fixo no topo da ficha (alergia, anticoagulante), cifrado, sem IA | função | [Doctor System, prontuário](https://doctoriasystem.com.br/prontuario-eletronico) (vista em tela) + ClinistIA, Consultório Fácil e Pulso | tem em parte: alergia só por atendimento (`public/js/prontuario-secoes.js`), nada na ficha (`public/js/paciente*.js`) | 8 (2+3+3), era 7 | Pequeno a Médio; não depende da Apple |
+| S-032 | Importar pacientes de planilha, lida no aparelho, com conferência antes de gravar | função | [Doctor System, tutorial etapa 6](https://doctoriasystem.com.br/tutorial) (documentada com tela) + iClinic | não tem: a planilha só sai (`public/js/pacientes-export.js`) | 6 (1+2+3), era 5 | Pequeno a Médio; não depende da Apple |
+| S-034 | Retirar atendimento com motivo em vez de apagar: sai da lista, fica guardado selado com data, autor e motivo | função | [Doctor System, "Registro preservado"](https://doctoriasystem.com.br/prontuario-eletronico) (vista em tela) | não tem: "Excluir atendimento" é definitivo (`server/routes/records.js`, `DELETE FROM records`) | 5 (2+1+2) | Médio; mexe em `records` (passe de risco); não depende da Apple |
+
+Evidência nova sem mudar a nota: S-004 (botão "Gravar consulta" com aviso ao paciente; áudio apagado em 7 dias) e S-001 (anamnese por link com prazo). Ficaram fora: rascunho da evolução (o Calima já faz, com mais proteção), lembretes e confirmação pelo WhatsApp (os avisos são só por e-mail), assistente de voz da agenda (valor baixo para o plantonista, um concorrente só), atestado com QR Code (só anunciado), Doctor IA (chatbot) e CRM, financeiro, estoque e TISS (cara de ERP, que o `PRODUCT.md` rejeita).
+
+**Design:** as telas reais são claras. A faixa de alergia no topo e a "versão atual, autor e hora" são boas ([print](https://agente.cassiogon.tech/prints/3f9d7f254f3311981b953c0877a8f64e.jpg)). O rascunho por IA é fraco: são dois campos de texto livre parecidos, sem campos clínicos nem marca do que faltou, e a própria tela pede ao médico que não ponha dado do paciente ([print](https://agente.cassiogon.tech/prints/0502c3778beafa97b1e9197c508b8b0f.jpg)). O conjunto é um ERP de consultório com sete áreas no menu. Não deu para ver o atendimento inteiro nem o celular.
+
+**Vale criar conta?** Não. O material público basta. Para registro: o teste é de 30 dias, sem cartão, e pede o número do conselho. Os termos proíbem cópia, engenharia reversa e robôs não autorizados, e não falam de concorrentes ([termos, item 8](https://doctoriasystem.com.br/termos)).
