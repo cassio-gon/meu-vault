@@ -13,6 +13,7 @@ aviso: brief
 - **Healz "time da Carol", novo no vigia:** secretária de IA no WhatsApp vendida só para um profissional por vez (a versão para clínicas ainda não existe), com uma secretária humana de reserva no plano Plus. Preço só na conversa. É o formato do add-on do Calima.
 - **ANPD:** a agenda regulatória 2027-2028 (22/12) inclui regras para dado de saúde e para pseudonimização. Sem efeito imediato.
 - Fora isso, nada mudou desde 2026-12-23: CFM, Anvisa, Marco Legal da IA (em fevereiro), teleconsulta avulsa e escribas sem novidade.
+- **Estudo do dia: liggia** (parcial: site inteiro, termos e login; nenhuma tela real do produto). Uma sugestão nova: S-035, mostrar queixa e conduta em cada linha dos atendimentos anteriores da ficha, sem IA, nota 5. A liggia virou evidência em 6 sugestões que já estavam na lista. Talvez valha criar conta (sem cartão, mas o escriba só vem no plano pago).
 
 > Comparado com o relatório de **2026-12-23**. **Varredura completa:** não (quinta-feira; a última foi em 21/12). Reabri só as páginas de quem saiu no noticiário.
 > Calima conferido no repo (`origin/main` `70d2781`, sem commit novo desde 22/12): `VENDAVEIS = ['staff']`, `PLANO_STAFF_CENTS` e `CONSULTA_AVULSA_CENTS` com padrão 4990, teste com 10 por dia.
@@ -57,3 +58,17 @@ Sem mudança de recomendação.
 Checado hoje: 8 buscas (prontuário com IA, secretária no WhatsApp, CFM, escribas globais, teleconsulta avulsa, outras profissões, ANPD/Anvisa, Marco Legal da IA) e 5 páginas (liggia, Healz, Atendente.AI, JOTA, mais 2 prints). Vistos e já registrados: Voa, iClinic, Prontus.ai, MedGemma 2, HiDoctor, DoctorAssistant.ai, Darwin Saúde, Clinia, Secretária IA, Cloudia, Secretar.AI, MEDX, Avie, GestãoDS, Linkadoc, Samaris, Doutor Chamada, CLINICAPRO, SmartDoctor e Telepatia. Novo, sem achado: Atendente.AI (agente de IA genérico para vários ramos, com página para clínicas).
 
 Reserva: nenhuma página precisou dela. Nenhuma página tentou dar ordens.
+
+## Implementações sugeridas
+
+Concorrente estudado: **liggia** ([liggia.com.br](https://liggia.com.br/)), cobertura **parcial**. Li a página inicial inteira (planos e FAQ), ginecologia, login, termos e a descrição de um vídeo. Não há ajuda, changelog nem app nas lojas, e as telas do site são montagens. Ficha em `Pesquisas/Concorrencia/fichas/liggia.md`.
+
+| ID | Sugestão | Tipo | Visto em (link e evidência) | Calima hoje | Nota | Esforço |
+|---|---|---|---|---|---|---|
+| S-035 | Queixa e conduta (primeira linha de cada campo, tirada pelo código, sem IA) em cada linha dos atendimentos anteriores da ficha | design | [liggia, "capa" do registro](https://liggia.com.br/) (só anunciada) | tem em parte: a lista mostra só data, hora e unidade (`public/js/paciente-atendimentos.js`, `linhaAtendimento`) | 5 (2+0+3) | Médio; decifrar no aparelho o corpo dos registros visíveis; não depende da Apple |
+
+Nenhuma nota mudou: a liggia só anuncia, então entrou como evidência sem mudar a força no mercado em S-010 (ditado guardado quando a rede cai), S-001 (pré-anamnese), S-029 (exame enviado pelo paciente), S-032 (migração), S-030 (sinais vitais na ficha) e S-003 (leitura de exame por IA, travada). Ficaram fora: o registro editável por 6 h e depois só por adendo (o Calima já sela o registro desde a criação, em `server/routes/records.js`), o agendamento pelos assistentes de IA do paciente (perto da S-021, travada), a confirmação pelo WhatsApp (os avisos ao paciente são só por e-mail), os esquemas de ginecologia (especialidade de consultório) e o financeiro com maquininha (cara de ERP).
+
+**Design:** não deu para ver o app. A única tela real é a de login. A página de venda é clara e mostra uma boa ideia de organização: no histórico, queixa e conduta ficam em destaque e o texto completo vem abaixo. O produto é feito para o computador do consultório ("roda no navegador, no computador do consultório"). Do lado do paciente, tudo é por link no celular, sem login ([print do celular](https://agente.cassiogon.tech/prints/545aa2d250a43aac537a9b21e6425469.jpg)).
+
+**Vale criar conta?** Talvez: o que importa (a revisão da transcrição, a "capa" no histórico e a tela no celular) não aparece no material público. Não pede cartão, mas o plano grátis não tem transcrição, então ver o escriba exige assinar o Completo (R$ 289). O cadastro não foi aberto, e a página de ginecologia sugere consulta ao CRM. Os [termos](https://app.liggia.com.br/termos) foram lidos inteiros e não falam de robôs, engenharia reversa, concorrentes nem cópia.
