@@ -14,6 +14,7 @@ aviso: brief
 - **Pronto Online, nova:** teleconsulta avulsa a R$ 34,90 (R$ 29,90 no pacote de 2), por chat ou vídeo, 24 h.
 - **PSIO (psicologia), novo:** grava e transcreve a sessão, grátis 5 sessões; ilimitado a R$ 109,90/mês.
 - Regulação, escribas globais e secretárias no WhatsApp: sem mudança relevante desde 2026-12-24.
+- **Estudo do dia: Plugmed** (parcial: site, tutoriais, Google Play e cadastro público; termos não abriram). Nenhuma sugestão nova: a S-011 (anexar exame ao atendimento, só para o médico) subiu de 6 para 7 com a Plugmed como 4ª evidência.
 
 > Comparado com o relatório de **2026-12-24**. **Varredura completa:** não (sexta-feira; a última foi em 21/12). Reabri só as páginas de quem saiu no noticiário.
 > Calima conferido no repo (`origin/main` `70d2781`, sem commit novo desde 22/12): `VENDAVEIS = ['staff']`, `PLANO_STAFF_CENTS` e `CONSULTA_AVULSA_CENTS` com padrão 4990.
@@ -60,3 +61,17 @@ Sem mudança de recomendação.
 Checado hoje: 7 buscas (prontuário com IA, secretária no WhatsApp, CFM, escribas globais, teleconsulta avulsa, outras profissões, CFM telemedicina) e 9 páginas (Plugmed início/planos/recursos, GestãoDS Helô, PSIO blog e planos, Pronto Online, mais 2 prints). Vistos e já registrados: Voa, iClinic, HiDoctor, DoctorAssistant.ai, Prontuário IA, MEDC/Aiva, Syntia, Secretária IA, Cloudia, MEDX, Klinity, Santé, AIONIS, LoopMed, Samaris, ClickSaúde, Ouro Verde, Telepatia, SoulClinic, dietsystem. Novos sem achado: OnDoctor (prontuário com IA para clínicas), blü (secretária no WhatsApp genérica).
 
 Reserva: nenhuma página precisou dela. Nenhuma página tentou dar ordens.
+
+## Implementações sugeridas
+
+Concorrente estudado: **Plugmed** ([plugmed.com.br](https://plugmed.com.br/)), cobertura **parcial**. Li início, recursos, planos, tutoriais, diagnóstico por IA, sobre, 3 notícias, o mapa do site, a Google Play (descrição e 3 telas) e o formulário público de cadastro. Os termos de uso não abriram (link "#"). Ficha em `Pesquisas/Concorrencia/fichas/plugmed.md`.
+
+| ID | Sugestão | Tipo | Visto em (link e evidência) | Calima hoje | Nota | Esforço |
+|---|---|---|---|---|---|---|
+| S-011 | Anexar foto ou PDF de exame ao atendimento só para o médico, cifrado com a DEK, sem IA | função | [Plugmed, tutorial](https://plugmed.com.br/tutoriais) (documentada), somada a MedWiser, ProDoctor e Pulso | tem em parte: arquivo só vai ao portal do paciente com conta (`public/js/documentos-paciente-ui.js`) | 7 (2+3+2), antes 6 (2+2+2) | Médio; não depende da Apple |
+
+Nenhuma sugestão nova. A Plugmed também entrou como evidência na S-032 (importar pacientes), só anunciada, sem mudar a nota. Ficaram fora: a receita controlada digital pelo SNCR (já está nas pendências), o lembrete e a confirmação de véspera (já nas pendências, e por regra só por e-mail), modelos por especialidade (já nas pendências, Lote 3), o envio do documento por link aberto (contraria a cifra ponta a ponta; o Calima já tem portal cifrado e a folha de compartilhar), a "sugestão de diagnóstico" (retirada do Calima por causa de Apple e Anvisa), secretárias, avaliação no Google e marketing no Instagram (só anunciados e fora do foco).
+
+**Design:** as telas da Google Play mostram um app simples, de formulários brancos e barra inferior com seis ícones, mas com cara de ERP configurável: o médico monta o modelo do prontuário campo a campo, e assinar e enviar o atestado ficam escondidos num menu "Opções" (5 passos pelo tutorial). O primeiro uso pede o certificado digital antes de qualquer atendimento. Não deu para ver revisão, estados vazios nem a teleconsulta ([print da loja](https://agente.cassiogon.tech/prints/dd953abb0cd5dcbfffc8f95349411376.jpg)).
+
+**Vale criar conta?** Não: não há escriba para comparar, e a IA é a sugestão de diagnóstico que o Calima não pode ter.
