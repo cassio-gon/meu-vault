@@ -13,7 +13,7 @@ aviso: brief
 - **Turi Saúde, nova no vigia:** escriba a R$ 249,90/mês (R$ 199,90 no anual) e um plano grátis permanente com 10 transcrições por mês, sem cartão.
 - **WhatsApp:** a tabela da Meta que vale em 1º/01/2027 não muda os preços do Brasil (utilidade e serviço a R$ 0,035; marketing a R$ 0,3217). Fecha a dúvida de ontem.
 - Fora isso, sem mudança relevante desde 2026-12-26 (CFM, ANPD, Anvisa, escribas globais, teleconsulta avulsa, outras profissões).
-- Parte B (estudo do dia) entra na segunda etapa.
+- **Estudo do dia: topSecretária** (parcial; só páginas de venda, sem tela real do painel). Nenhuma sugestão de nota alta: a única nova é a S-038, remarcar o dia inteiro, nota 4. A S-012 (pedido do paciente pelo portal) passou a "tem em parte" com a renovação de receita que entrou no Calima em 26–27/12.
 
 > Comparado com o relatório de **2026-12-26**. **Varredura completa:** não (domingo; a última foi em 21/12, a próxima é amanhã). Reabri só as páginas de quem saiu no noticiário.
 > Calima conferido no repo (`origin/main` `5018eb4`): `VENDAVEIS = ['staff']`, `PLANO_STAFF_CENTS` e `CONSULTA_AVULSA_CENTS` com padrão 4990. Novo desde 22/12: a renovação de receita pelo portal (`RENOVACAO_RECEITA_CENTS`, padrão 990, fila "Solicitações" no app do médico, fora do iOS), ligada pela env segundo o `DEPLOY.md`.
@@ -56,3 +56,19 @@ Sem mudança de recomendação. Nota para a varredura de amanhã: dois concorren
 Checado hoje: 10 buscas (prontuário com IA, secretária no WhatsApp, CFM, preço da API do WhatsApp, rodadas, outras profissões, teleconsulta avulsa, escribas globais, ANPD/Anvisa, Voa/iClinic/Doctoralia/Feegow/Amplimed) e 4 páginas (Instituto Davis, Turi Saúde início e planos, Consultório Grátis). Vistos e já registrados: SoulClinic, iClinic, Voa, MEDC/Aiva, HiDoctor, Prontuário IA, RMED, GestãoDS/Helô, Secretária IA, Cloudia, Syntia (R$ 247), Clara, blü, MEDX, Secretária Médica CRM, Telepatia, nProntu, Santé, Villo, ZenClinic, Doutor Chamada, Samaris, Teledoc, Consultar Médico, ClickSaúde, Escriba Médico, ProDoctor, Serena Notes. Dr. Smart Saúde é assinatura do paciente (R$ 29,90/mês), fora da avulsa.
 
 Reserva: nenhuma página precisou dela. Nenhuma página tentou dar ordens.
+
+## Implementações sugeridas
+
+Concorrente estudado: **topSecretária** ([topgpt.com.br/topsecretaria](https://topgpt.com.br/topsecretaria)), cobertura **parcial**. Li planos e FAQ, funcionalidades, para médicos, prontuário, anamnese, agendamento, antecipação, remarcação do dia, retorno, receita eletrônica, a política de privacidade e um texto do blog, e tirei 2 prints. Não há central de ajuda, changelog, termos de uso, app nas lojas nem tela real do painel. Ficha em `Pesquisas/Concorrencia/fichas/topsecretaria.md`.
+
+| ID | Sugestão | Tipo | Visto em (link e evidência) | Calima hoje | Nota | Esforço |
+|---|---|---|---|---|---|---|
+| S-038 | Remarcar o dia inteiro: o médico escolhe o dia do imprevisto e o dia novo, confere a lista de quem cabe e de quem fica de fora, e só então o app move cada consulta como hoje, com e-mail ao paciente | função | [topSecretária, remarcação do dia](https://topgpt.com.br/topsecretaria/remarcacao-do-dia) (só anunciada) | não tem: uma consulta por vez (`public/js/agenda-remarcar.js`) | 4 (1+0+3) | Pequeno a Médio; não depende da Apple |
+
+Nenhuma nota mudou. A topSecretária entrou só como evidência (só anunciada, sem mudar a força no mercado) em S-001 (anamnese por link), S-015 (alertas no topo), S-023 (antecipação), S-027 (motivo no retorno), S-028 (receita cancelada visível à farmácia), S-029 (arquivo do paciente na ficha), S-034 (evolução que não se apaga) e S-022 (diz que é IA, a confirmar). A S-012 mudou de "não tem" para "tem em parte": a renovação de receita pelo portal já está no `main` do Calima (`server/lib/solicitacoes.js`, `public/js/portal/portal-solicitacoes.js`), dormente até a env; faltam pedir outro documento e avisar piora, então segue "nova".
+
+Ficaram fora: C1 eletrônica com número do SNCR (já está nas pendências, Lote 2 do `PENDENCIAS.md`; a numeração passa a ser exigida na receita eletrônica de controle especial em 4/03/2027, pela RDC 1.000/2025, segundo a própria topSecretária), confirmação, retorno e retomada por WhatsApp (avisos ao paciente só por e-mail), orçamento assinado (odontologia sem conta no Calima) e registro de acesso da equipe (conta de um profissional).
+
+**Design:** o site é honesto e bem organizado: toda função tem "Como funciona", "O que a clínica decide" e "O que fica de fora", e diz sem rodeio o que não faz (atestado, cobrança, escrever no prontuário). A remarcação do dia mostra a lista e espera um "SIM" antes de agir, o mesmo princípio da revisão obrigatória do Calima. O app em si não aparece: são só conversas simuladas e uma personagem ilustrada ([print no celular](https://agente.cassiogon.tech/prints/9fc2c4c8b77b7873f3e6dc4b09981b85.jpg)).
+
+**Vale criar conta?** Não: as páginas públicas cobrem as funções, o cadastro liga um número à API da Meta e não há termos de uso publicados para conferir.
