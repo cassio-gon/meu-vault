@@ -6,7 +6,7 @@ tags: [calima, probe, uptime]
 source: mac-launchagent
 ---
 
-# Probe de `calima.med.br` — 2026-12-27 00:45:04 (America/Sao_Paulo)
+# Probe de `calima.med.br` — 2026-12-27 06:45:08 (America/Sao_Paulo)
 
 > Medido do Mac do Cássio, não da nuvem. O ambiente das Routines tem egress bloqueado
 > para este host. Se o timestamp acima estiver velho, o Mac estava desligado — diga isso
@@ -16,10 +16,10 @@ source: mac-launchagent
 
 | Path | HTTP | Tempo total | TTFB | Bytes | Content-Type |
 |---|---|---|---|---|---|
-| `/` | 200 | 0.256878s | 0.199332s | 57907 B | text/html; charset=UTF-8 |
-| `/manifest.json` | 200 | 0.193454s | 0.193237s | 1032 B | application/json; charset=UTF-8 |
-| `/sw.js` | 200 | 0.223892s | 0.162637s | 14291 B | application/javascript; charset=UTF-8 |
-| `/js/app.js` | 200 | 0.243686s | 0.124382s | 102341 B | application/javascript; charset=UTF-8 |
+| `/` | 200 | 0.118564s | 0.079484s | 58047 B | text/html; charset=UTF-8 |
+| `/manifest.json` | 200 | 0.089976s | 0.089731s | 1032 B | application/json; charset=UTF-8 |
+| `/sw.js` | 200 | 0.097650s | 0.082679s | 14509 B | application/javascript; charset=UTF-8 |
+| `/js/app.js` | 200 | 0.273467s | 0.181794s | 102751 B | application/javascript; charset=UTF-8 |
 
 ## Compressão (`/css/style.css` com `Accept-Encoding: gzip, br`)
 
@@ -43,14 +43,14 @@ cache-control: public, max-age=0
 content-security-policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' wss://calima.med.br https://api.github.com https://raw.githubusercontent.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'
 content-type: text/html; charset=UTF-8
 cross-origin-opener-policy: same-origin
-date: Sun, 27 Dec 2026 03:45:03 GMT
-etag: W/"e233-1a28e72fbf0"
-last-modified: Sat, 19 Dec 2026 13:17:10 GMT
+date: Sun, 27 Dec 2026 09:45:08 GMT
+etag: W/"e2bf-1a2b5bbea28"
+last-modified: Sun, 27 Dec 2026 04:22:01 GMT
 referrer-policy: no-referrer
 strict-transport-security: max-age=15552000
 vary: Cookie
 x-content-type-options: nosniff
 x-frame-options: DENY
-content-length: 57907
+content-length: 58047
 
 ```
