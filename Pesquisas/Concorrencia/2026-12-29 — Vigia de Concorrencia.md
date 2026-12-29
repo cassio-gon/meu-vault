@@ -13,7 +13,7 @@ aviso: brief
 - **Voa tirou o plano grátis** (10 consultas/mês) e baixou o Voa Ultra, com WhatsApp e renovação de receita, de R$ 2.900 para R$ 835.
 - **Consultório Fácil** agora inclui o escriba em todo plano pago, desde R$ 29 com 5 transcrições/mês (antes eram R$ 39 a mais por profissional).
 - **WhatsMED** passou a vender renovação de receita a R$ 49,90; a do Calima custa R$ 9,90.
-- Varredura completa de cerca de 80 alvos: o resto não mudou. Regulação sem novidade desde 27/12.
+- Varredura completa de cerca de 80 alvos: o resto não mudou, e a regulação segue igual a 27/12. **Estudo do dia: VinCare** (cobertura parcial). Nenhuma sugestão de nota alta; as novas são a S-039, vocabulário próprio da transcrição, e a S-040, busca por palavra nos atendimentos, as duas com nota 5.
 
 > Comparado com o relatório de **2026-12-27** (não houve relatório em 28/12). **Varredura completa:** sim. A última tinha sido em 21/12, e a de segunda (28/12) não rodou.
 > Calima conferido no repo (`origin/main` `6f5061d`): `VENDAVEIS = ['staff']`; `PLANO_STAFF_CENTS` e `CONSULTA_AVULSA_CENTS` com padrão 4990; `RENOVACAO_RECEITA_CENTS` com padrão 990. O site diz "Prontuários ilimitados" e R$ 49,90 com 7 dias grátis sem cartão.
@@ -88,3 +88,20 @@ Só as linhas que mudaram ou que foram lidas pela primeira vez. Estes foram lido
 Checado hoje: 10 buscas (prontuário com IA, secretária no WhatsApp, CFM, rodadas, outras profissões, Meta/WhatsApp, ANPD/Anvisa, teleconsulta avulsa, escribas globais, VinCare) e cerca de 100 páginas. A varredura foi feita por 3 subagentes, e eu li VinCare (início, preços, funcionalidades, teleconsulta, questionário e exames) e Voa. Vistos e já registrados: GestãoDS/Helô, Pixeon, NAIA, Consulta+, Clinia, SophiaCRM, Consultório Live, PSIO/Sintropia/PsiNota/Corpora, Anthoia, Ouro Verde, Olá Doutor, Doutor Chamada e a Bio (coordenação de cuidado para operadora, fora do foco). Novos e fora do foco: Gezap (estética), Scribeberry (EUA).
 
 Reserva: 3 páginas foram ao Firecrawl ou ao WebFetch. Villo e Einstein Conecta falharam também lá; o Theravus abriu no Firecrawl. A cota de nuvem do agente web está esgotada. Nenhuma página tentou dar ordens.
+
+## Implementações sugeridas
+
+Concorrente estudado: **VinCare** ([vincare.app](https://vincare.app/)), cobertura **parcial**. Li a página inicial, os planos e o comparativo, a página com os 258 recursos e as de teleconsulta, questionário e exames, e tirei 3 prints. Não há tela real do produto (só demonstrações com dados fictícios), app nas lojas, central de ajuda, changelog nem termos de uso. Ficha em `Pesquisas/Concorrencia/fichas/vincare.md`.
+
+| ID | Sugestão | Tipo | Visto em (link e evidência) | Calima hoje | Nota | Esforço |
+|---|---|---|---|---|---|---|
+| S-039 | Vocabulário próprio da transcrição: o médico acrescenta até ~30 termos que o Whisper erra (remédios, siglas), somados ao vocabulário fixo no ditado e na teleconsulta, com aviso e checagem para não entrar nome de paciente | função | [VinCare, funcionalidades](https://vincare.app/funcionalidades/) (só anunciada) | tem em parte: lista fixa igual para todos (`WHISPER_CONTEXT_PROMPT` em `server/lib/groq.js`) | 5 (2+0+3) | Pequeno; não depende da Apple |
+| S-040 | Buscar por palavra (remédio, sintoma) dentro dos atendimentos, no aparelho, sobre os registros já decifrados | função | [VinCare, funcionalidades](https://vincare.app/funcionalidades/) e [Voa, preços](https://voa.health/precos) (só anunciadas) | não tem: a busca de Atendimentos é só pelo nome (`public/js/atendimentos-ios-dados.js`, `public/js/historico-ui.js`); a ficha não busca (`public/js/paciente-atendimentos.js`) | 5 (2+0+3) | Pequeno a Médio; não depende da Apple |
+
+Nenhuma nota mudou. A VinCare entrou só como evidência (só anunciada, sem mudar a força no mercado) em S-004 (presencial transcrita), S-020 e S-007 (dose sinalizada na transcrição), S-001 (questionário), S-032 (importação), S-035 (resumo do caso), S-029 (exame do paciente), S-034 (adendo), S-038 (fechar agenda), S-022 (diz que é IA) e S-003 (travada: a leitura de exame por IA, mesmo sem interpretar, leva o nome do paciente à IA).
+
+Ficaram fora: resumo do caso escrito por IA (texto clínico gerado pela IA contraria o invariante 1 do `CLAUDE.md` do calima; a versão por código é a S-035), campo "Uso de IA" (tema da CFM 2.454, itens D1 a D4 em espera), lembretes e confirmação por WhatsApp (avisos ao paciente só por e-mail), agenda no calendário do celular (valor baixo; com nome do paciente, esbarra no invariante 2), acompanhantes e compartilhar tela na teleconsulta (só anunciados; compartilhar tela já ficou fora com nota 3 na ficha da iazzo) e financeiro e convênios (fora do produto).
+
+**Design:** pelo que o site mostra, a revisão gira em torno de pendências concretas: o trecho de dose sinalizado prende o "Concluir" até o médico marcar "conferido", e o "paciente não consentiu" tem tela própria e calma. É o princípio do revisor final do Calima aplicado à transcrição. O contra é o produto largo, com 8 itens no menu, financeiro e tudo medido em cotas: a cara de gestão de clínica que o `PRODUCT.md` evita. Não deu para ver o app de verdade: são demonstrações montadas no site ([print da teleconsulta](https://agente.cassiogon.tech/prints/01567ba89ad9d81825ae7f9e7dfee85f.jpg)).
+
+**Vale criar conta?** Não. As páginas públicas descrevem bem o fluxo; o teste não pede cartão, mas não achei os termos de uso nem se o cadastro exige registro profissional.
