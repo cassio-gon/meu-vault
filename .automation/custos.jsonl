@@ -79,3 +79,4 @@
 {"quando": "2026-12-29 05h45", "modelo": "claude-haiku-5-5", "busca": "searxng", "custo_usd": 0.0128, "areas_ok": 6, "entrada": 44468, "saida": 16706}
 {"quando": "2026-12-30 05h45", "modelo": "claude-haiku-5-5", "busca": "searxng", "custo_usd": 0.0139, "areas_ok": 5, "entrada": 51304, "saida": 17464}
 {"quando": "2026-12-31 05h45", "modelo": "claude-haiku-5-5", "busca": "searxng", "custo_usd": 0.013, "areas_ok": 6, "entrada": 44618, "saida": 17089}
+{"quando": "2027-01-01 05h45", "modelo": "claude-haiku-5-5", "busca": "searxng", "custo_usd": 0.0135, "areas_ok": 6, "entrada": 45019, "saida": 17949}
